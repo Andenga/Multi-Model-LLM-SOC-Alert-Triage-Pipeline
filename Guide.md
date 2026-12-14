@@ -1412,7 +1412,7 @@ After the reboot:
 
 ```powershell
 # 2. UTC avoids timestamp confusion between host, VM and logs
-tzutil /s 'UTC'
+tzutil /s 'UTC + 3'
 
 # 3. Security log: process creation with command lines (OFF by default)
 auditpol /set '/subcategory:Process Creation' /success:enable
@@ -1528,6 +1528,7 @@ Zero alerts is not a failure: check mapping and paths, and confirm the Sysmon an
 **8.11 🧪 VM: Generate attack logs in the same VM with Atomic Red Team.** Order matters:
 
 1. Revert to `sysmon-ready` (not the benign snapshot) so benign and attack logs stay separate (Snapshot Manager, select, Go To).
+Forgot to snapshop sysmon ready for I cleared the event logs after exporting benign-exported then took a snapshot of sysmon ready machine
 2. Install Atomic Red Team following its official instructions (the installer downloads from GitHub, so keep the network on for the install only).
 3. **Isolate the VM before running any test:** disconnect the network (VM, Removable Devices, Network Adapter, Disconnect, or untick Connected in VM, Settings, Network Adapter), turn off clipboard sharing and drag and drop (VM, Settings, Options, Guest Isolation: untick both), and remove shared folders.
 4. Add a Defender exclusion for the Atomic folder only: `Add-MpPreference -ExclusionPath 'C:\AtomicRedTeam'`.

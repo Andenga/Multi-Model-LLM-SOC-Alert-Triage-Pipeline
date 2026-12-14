@@ -10,6 +10,7 @@ Chainsaw version: 2.16.5
 Sigma commit: c13279a8cca3c49d023c79de520d45fe96c5b7ef
 ollama version is 0.40.17
 Mitre attack version: ['20.1']
+Sysmon hashfile - SHA256 - 055FEBC600E6D7448CDF3812307275912927A62B1F94D0D933B64B294BC87162
 
 Read more and write about
 1.if attack files disappeared after you copied it: Windows Defender's Real-Time Protection saw the attack log and automatically deleted/quarantined it (this is very common with EVTX-ATTACK-SAMPLES).
