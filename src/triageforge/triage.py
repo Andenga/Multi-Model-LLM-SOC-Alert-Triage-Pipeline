@@ -54,14 +54,14 @@ def ask(call, system, user, model, settings=None):
         attempts += 1
         try:
             text, s = call(system, user, model, settings)
-        except Exception:  # noqa: BLE001
-            error = 'provider_error'
+        except Exception as exc:
+            error = type(exc).__name__ + ': ' + str(exc)[:200]
             continue
         for k in SUM_KEYS:
             totals[k] += s.get(k) or 0
         totals['done_reason'] = s.get('done_reason')
         try:
             return parse(text), _finish(totals, attempts, error), False, text
-        except Exception: # noqa: BLE001
+        except Exception:
             error = 'parse_error'
     return FALLBACK.model_copy(deep=True), _finish(totals, attempts, error), True, text
