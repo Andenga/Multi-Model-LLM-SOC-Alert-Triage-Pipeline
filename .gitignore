@@ -11,3 +11,4 @@ __pycache__/
 .pytest_cache/
 eval/results/runs/*/raw_responses.jsonl
 eval/model_bench/raw_responses/
+Guide.md
