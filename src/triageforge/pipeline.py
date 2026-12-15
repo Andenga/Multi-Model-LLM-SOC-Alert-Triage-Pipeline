@@ -132,6 +132,8 @@ def run(cfg):
         else:
             decision = llm_only
 
+        print(len(rows)+1, len(alerts), a.alert_id, v.verdict, round(stats['sec'], 1), flush=True)
+        print(len(rows)+1, len(alerts), a.alert_id, v.verdict, round(v.confidence, 2), flush=True)
         rows.append(dict(const, alert_id=a.alert_id, verdict=v.verdict, confidence=v.confidence,
             technique=v.technique_id, severity=v.severity, needs_human_review=v.needs_human_review,
             rule_level=a.rule_level, asset=info['asset'], problems=';'.join(problems),
