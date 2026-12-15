@@ -1610,6 +1610,94 @@ How to get them:
 
 Keep a running table in `project_log.md`: events and alerts per source and profile. Never use an LLM to decide ground truth.
 
+function Invoke-LoggedAtomic {
+    param(
+        [string]$Tech,
+        [int]$TestNum,
+        [string]$Notes = "",
+        [string]$Profile = "base"
+    )
+    $start = (Get-Date).ToUniversalTime().ToString('o')
+    Invoke-AtomicTest $Tech -TestNumbers $TestNum
+    $end = (Get-Date).ToUniversalTime().ToString('o')
+
+    Start-Sleep -Seconds 2
+    $cStart = (Get-Date).ToUniversalTime().ToString('o')
+    Invoke-AtomicTest $Tech -TestNumbers $TestNum -Cleanup
+    $cEnd = (Get-Date).ToUniversalTime().ToString('o')
+
+    $sysFile = "${Profile}__sysmon__${Tech}_t${TestNum}.evtx"
+    $secFile = "${Profile}__security__${Tech}_t${TestNum}.evtx"
+    $psFile  = "${Profile}__powershell__${Tech}_t${TestNum}.evtx"
+
+    mkdir C:\export -Force | Out-Null
+    wevtutil epl 'Microsoft-Windows-Sysmon/Operational'    "C:\export\$sysFile"
+    wevtutil epl Security                                   "C:\export\$secFile"
+    wevtutil epl 'Microsoft-Windows-PowerShell/Operational' "C:\export\$psFile"
+
+    wevtutil cl Security
+    wevtutil cl 'Microsoft-Windows-Sysmon/Operational'
+    wevtutil cl 'Microsoft-Windows-PowerShell/Operational'
+
+    $dateStr = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd')
+    $csvLine = "$dateStr,$Profile,$Tech,$TestNum,$start,$end,$cStart,$cEnd,$sysFile,$secFile,$Notes"
+    $csvLine | Out-File "C:\export\runs_log.txt" -Append -Encoding utf8
+    Write-Host "`nSAVED & LOGGED:`n$csvLine`n" -ForegroundColor Green
+}
+
+
+Invoke-LoggedAtomic -Tech "T1053.005" -TestNum 1 -Notes "Scheduled task creation"
+
+
+# Optional: view the exact command first
+Invoke-AtomicTest T1053.005 -TestNumbers 1 -ShowDetails
+
+# Run using your automated logger function (or manual timestamps)
+Invoke-LoggedAtomic -Tech "T1053.005" -TestNum 1 -Notes "Scheduled task creation via schtasks"
+
+# Optional: view the exact command first
+Invoke-AtomicTest T1547.001 -TestNumbers 1 -ShowDetails
+
+# Run using your automated logger function (or manual timestamps)
+Invoke-LoggedAtomic -Tech "T1547.001" -TestNum 1 -Notes "Registry Run key persistence via reg.exe"
+
+
+8 more offline tests
+# Discovery & Recon (matches your benign triggers for direct behavioral comparison)
+Invoke-LoggedAtomic -Tech "T1087.001" -TestNum 1 -Notes "Local account discovery via net user"
+Invoke-LoggedAtomic -Tech "T1082"     -TestNum 1 -Notes "System information discovery"
+Invoke-LoggedAtomic -Tech "T1016"     -TestNum 1 -Notes "System network configuration discovery"
+Invoke-LoggedAtomic -Tech "T1049"     -TestNum 1 -Notes "System network connections discovery"
+Invoke-LoggedAtomic -Tech "T1057"     -TestNum 1 -Notes "Process discovery via tasklist"
+
+# Execution & Defense Evasion LOLBins (offline, Defender-safe)
+Invoke-LoggedAtomic -Tech "T1047"     -TestNum 1 -Notes "WMI execution"
+Invoke-LoggedAtomic -Tech "T1218.011" -TestNum 1 -Notes "Rundll32 execution"
+Invoke-LoggedAtomic -Tech "T1059.003" -TestNum 1 -Notes "Windows Command Shell execution"
+
+# E1: Mixed-case -EnCoDeDcOmMaNd flag obfuscation
+$s1 = (Get-Date).ToUniversalTime().ToString('o')
+powershell.exe -NoP -EnCoDeDcOmMaNd RwBlAHQALQBEAGEAdABlAA==
+$e1 = (Get-Date).ToUniversalTime().ToString('o')
+wevtutil epl 'Microsoft-Windows-Sysmon/Operational'    C:\export\base__sysmon__T1059.001_tE1.evtx
+wevtutil epl Security                                   C:\export\base__security__T1059.001_tE1.evtx
+wevtutil epl 'Microsoft-Windows-PowerShell/Operational' C:\export\base__powershell__T1059.001_tE1.evtx
+wevtutil cl Security; wevtutil cl 'Microsoft-Windows-Sysmon/Operational'; wevtutil cl 'Microsoft-Windows-PowerShell/Operational'
+"$(Get-Date -Format yyyy-MM-dd),base,T1059.001,E1,$s1,$e1,,,base__sysmon__T1059.001_tE1.evtx,base__security__T1059.001_tE1.evtx,evasion mixed-case EncodedCommand" | Out-File C:\export\runs_log.txt -Append -Encoding utf8
+
+# E2: Caret insertion obfuscation in cmd.exe
+$s2 = (Get-Date).ToUniversalTime().ToString('o')
+cmd.exe /c "w^h^o^a^m^i"
+$e2 = (Get-Date).ToUniversalTime().ToString('o')
+wevtutil epl 'Microsoft-Windows-Sysmon/Operational'    C:\export\base__sysmon__T1059.003_tE2.evtx
+wevtutil epl Security                                   C:\export\base__security__T1059.003_tE2.evtx
+wevtutil epl 'Microsoft-Windows-PowerShell/Operational' C:\export\base__powershell__T1059.003_tE2.evtx
+wevtutil cl Security; wevtutil cl 'Microsoft-Windows-Sysmon/Operational'; wevtutil cl 'Microsoft-Windows-PowerShell/Operational'
+"$(Get-Date -Format yyyy-MM-dd),base,T1059.003,E2,$s2,$e2,,,base__sysmon__T1059.003_tE2.evtx,base__security__T1059.003_tE2.evtx,evasion caret obfuscation cmd" | Out-File C:\export\runs_log.txt -Append -Encoding utf8
+
+
+
+
 **8.15 🖥️ HOST: Public data sources (secondary attack data).** Verify each repository still exists and read its license before use; I could not re-check them all today.
 
 | Source | What it is | Notes |
