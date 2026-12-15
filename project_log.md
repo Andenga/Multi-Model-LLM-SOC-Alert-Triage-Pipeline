@@ -182,3 +182,19 @@ Would you like a ready-to-paste draft of docs/threat_model.md incorporating your
 
 
 ************8
+
+
+
+Edits I have made on the project
+1. I did not seek a second peerson to analyse the logs, skipped the entire section
+2. qwen3.5:9b took over 24hrs running a command - I have less than 16GB storage - hence I have switched to gemma4:e4b
+ - python -c "import pathlib; pathlib.Path('config/inference.yaml').write_text('temperature: 0\nseed: 42\nstream: false\nformat: json\nnum_ctx: 4096\nnum_predict: 400\ntop_p: 1.0\ntop_k: 40\nrepeat_penalty: 1.0\nkeep_alive: 10m\n', 'utf-8')"
+
+
+- ollama pull gemma4:e4b
+python -c "import pathlib; p=pathlib.Path('config/models.yaml'); t=p.read_text('utf-8'); t=t.replace('id: gpt-oss-20b\n    name: gpt-oss:20b\n    vendor: OpenAI\n    role: reasoning_comparator\n    enabled: true\n    overrides:\n      think: low', 'id: gemma4-e4b\n    name: gemma4:e4b\n    vendor: Google\n    role: compact_comparator\n    enabled: true\n    overrides: {}'); p.write_text(t, 'utf-8')"
+Get-Content config/models.yaml
+
+
+
+
