@@ -1,0 +1,60 @@
+{
+  "captured_at_utc": "2026-12-15T14:24:59.714637+00:00",
+  "ollama_version": "0.40.22",
+  "python": "3.14.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "ram_gb": 15.8,
+  "prompt_sha256": "d1154d6555e8c7d05145421b49a57ebb39274ba8e0475692e71ec83f2c025213",
+  "schema_sha256": "3ae3726ab422e7ce90bbda6139c7dbf03ac62708bd010ad36c577e657c2d63e8",
+  "models": [
+    {
+      "name": "foundation-sec:8b-instruct",
+      "digest": "f2800f91a55274bf09f2508e3a6ef1b73716ccda720501f984f85a0053839374",
+      "size_bytes": 4920780396,
+      "modified_at": "2026-11-25T01:25:57.8357927+03:00",
+      "family": "llama",
+      "parameter_size": "8.03B",
+      "quantization": "Q4_K_M",
+      "native_context": 65536,
+      "capabilities": [
+        "completion"
+      ],
+      "license_head": ""
+    },
+    {
+      "name": "qwen3.5:9b",
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "size_bytes": 6550825550,
+      "modified_at": "2026-11-24T05:34:06.8008737+03:00",
+      "family": "qwen35",
+      "parameter_size": "9.0B",
+      "quantization": "Q4_K_M",
+      "native_context": 262144,
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "license_head": "\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n    "
+    },
+    {
+      "name": "gemma4:e4b",
+      "digest": "dc35e8d9c6061baa6f0fa870975ab6932e2542b579b13ea0f199fa4bb7300c9c",
+      "size_bytes": 6583656505,
+      "modified_at": "2026-12-15T16:15:12.8901311+03:00",
+      "family": "gemma4",
+      "parameter_size": "7.5B",
+      "quantization": "Q4_K_M",
+      "native_context": 131072,
+      "capabilities": [
+        "completion",
+        "vision",
+        "audio",
+        "tools",
+        "thinking"
+      ],
+      "license_head": "                                Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      "
+    }
+  ]
+}

@@ -12,10 +12,10 @@ models:
     enabled: true
     overrides:
       think: false
-  - id: gpt-oss-20b
-    name: gpt-oss:20b
-    vendor: OpenAI
-    role: reasoning_comparator
+  - id: gemma4-e4b
+    name: gemma4:e4b
+    vendor: Google
+    role: compact_comparator
     enabled: true
     overrides:
-      think: low
+      think: false
