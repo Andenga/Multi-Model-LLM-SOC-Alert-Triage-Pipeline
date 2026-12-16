@@ -12,8 +12,8 @@ This document records the exact hardware, operating system, and runtime conditio
 * **Windows Edition & Build:**  Windows 11 Pro, Version 10.0.26300, Build 26300
 
 ## 2. Power & System State During Timing
-* **Power Source:** On Battery
-* **Windows Power Mode:** Balanced
+* **Power Source:** Plugged in
+* **Windows Power Mode:** Best peformance
 * **VMware Workstation State:** VM Powered Off
 * **Browser Status:** Open with multiple tabs
 * **Other Active Background Apps:** VS Code, Chrome browser, Sticky notes.
@@ -22,6 +22,6 @@ This document records the exact hardware, operating system, and runtime conditio
 * **Ollama Version:** [e.g., 0.5.4]
 * **Hardware Offload (`ollama ps` PROCESSOR column):**
   * `foundation-sec:8b-instruct`: 100% CPU, 5.6GB
-  * `qwen3.5:9b`: 100% CPU, 6.2GB
+  * `qwen3.5:4b`: 100% CPU, 6.2GB
   * `gpt-oss:20b`:  100% CPU, 13GB
 

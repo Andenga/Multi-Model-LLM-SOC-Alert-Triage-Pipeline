@@ -1,5 +1,5 @@
 {
-  "locked_at_utc": "2026-12-15T14:24:59.714637+00:00",
+  "locked_at_utc": "2026-12-16T01:21:11.620045+00:00",
   "ollama_version": "0.40.22",
   "models": {
     "foundation-sec:8b-instruct": {
@@ -16,13 +16,13 @@
       ],
       "license_head": ""
     },
-    "qwen3.5:9b": {
-      "name": "qwen3.5:9b",
-      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
-      "size_bytes": 6550825550,
-      "modified_at": "2026-11-24T05:34:06.8008737+03:00",
+    "qwen3.5:4b": {
+      "name": "qwen3.5:4b",
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "size_bytes": 3324173934,
+      "modified_at": "2026-12-16T03:51:09.6933181+03:00",
       "family": "qwen35",
-      "parameter_size": "9.0B",
+      "parameter_size": "4.2B",
       "quantization": "Q4_K_M",
       "native_context": 262144,
       "capabilities": [
