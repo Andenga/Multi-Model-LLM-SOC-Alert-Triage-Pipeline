@@ -1,0 +1,4 @@
+model,temperature,repeats,identical_verdict,identical_decision,parse_fail,evidence_ok,confidence_sd,attacks_called_benign_in_any_repeat
+foundation-sec:8b-instruct,0,2,1.0,1.0,0.762,0.857,0.003,0
+gemma4:e4b,0,2,1.0,1.0,0.5,1.0,0.133,0
+qwen3.5:4b,0,2,1.0,0.905,0.452,0.857,0.024,1
