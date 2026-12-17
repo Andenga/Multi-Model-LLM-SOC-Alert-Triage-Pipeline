@@ -196,5 +196,8 @@ python -c "import pathlib; p=pathlib.Path('config/models.yaml'); t=p.read_text('
 Get-Content config/models.yaml
 
 
+Problem : 1. Because each alert takes ~2.5–3 minutes on CPU, running 100+ dev alerts × 3 models × 3 repeats in Stage 10A would take 40+ hours unless you plan your batch sizes carefully. Keep that in mind as we set up Stage 10A.
+
+
 
 
