@@ -5,8 +5,8 @@ models:
     role: security_specialist
     enabled: true
     overrides: {}
-  - id: qwen3.5-9b
-    name: qwen3.5:9b
+  - id: qwen3.5-4b
+    name: qwen3.5:4b
     vendor: Alibaba
     role: general_primary
     enabled: true
