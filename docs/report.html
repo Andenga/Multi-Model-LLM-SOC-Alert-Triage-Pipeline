@@ -1,0 +1,204 @@
+<!doctype html><html><head><meta charset="utf-8"><title>TriageForge sample report</title><meta name="viewport" content="width=device-width, initial-scale=1"><style>:root{color-scheme:light dark} body{font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem}.card{border:1px solid #8884;border-left-width:6px;border-radius:6px;padding:.5rem 1rem;margin:1rem 0}.esc{border-left-color:#d33}.dep{border-left-color:#3a3} .meta{opacity:.7;font-size:.9rem}pre{white-space:pre-wrap;word-break:break-all}</style></head><body><h1>TriageForge sample report</h1><p class="meta">Run 20261218_140008_full_gemma4-e4b_test_r1 &middot; model gemma4:e4b (digest dc35e8d9c606). Generated from lab data; no real hostnames or users. Verdicts are decision support, not final decisions.</p><section class="card esc"><h3>A0004 &middot; Non Interactive PowerShell Process Spawned</h3><p class="meta">rule level: low &middot; asset: low &middot; verdict: suspicious (0.85) &middot; <b>decision: escalate</b></p><p>The alert indicates a non-interactive PowerShell process spawned, which is often indicative of malicious activity. The command line contains an encoded command parameter, which warrants further investigation. This behavior aligns with T1059.001.</p><p class="meta">Evidence cited:</p><ul><li><code>Rule: Non Interactive PowerShell Process Spawned (level: low)</code></li><li><code>Tags: attack.execution, attack.t1059.001</code></li><li><code>ATT&amp;CK: T1059.001 PowerShell (tactic: execution)</code></li><li><code>CommandLine: &quot;powershell.exe&quot; &amp; {Out-ATHPowerShellCommandLineParameter -CommandLineSwitchType Hyphen -EncodedCommandParamVariation E -Execute -ErrorAction Stop}</code></li><li><code>ParentImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</code></li></ul><p class="meta">Suggested actions:</p><ul><li>Investigate the encoded command parameter for suspicious content.</li><li>Review the user &#x27;HOST\Qween&#x27; activity around the time of the alert.</li><li>Check for any related network connections or file modifications.</li></ul><details><summary>What the model saw (scrubbed)</summary><pre>Rule: Non Interactive PowerShell Process Spawned (level: low)
+Tags: attack.execution, attack.t1059.001
+ATT&amp;CK: T1059.001 PowerShell (tactic: execution)
+Asset criticality: low
+Times this rule fired on this host: 12
+Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ParentCommandLine: &quot;C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe&quot; 
+CommandLine: &quot;powershell.exe&quot; &amp; {Out-ATHPowerShellCommandLineParameter -CommandLineSwitchType Hyphen -EncodedCommandParamVariation E -Execute -ErrorAction Stop}
+User: HOST\Qween
+ParentImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</pre></details></section><section class="card esc"><h3>A0005 &middot; Suspicious Execution of Powershell with Base64</h3><p class="meta">rule level: medium &middot; asset: low &middot; verdict: likely_malicious (0.95) &middot; <b>decision: escalate</b></p><p>The alert indicates suspicious execution of PowerShell containing an encoded command, which is a common technique for malware execution. The presence of &#x27;-EncodedCommandParamVariation E&#x27; strongly suggests obfuscated activity.</p><p class="meta">Evidence cited:</p><ul><li><code>CommandLine: &quot;powershell.exe&quot; &amp; {Out-ATHPowerShellCommandLineParameter -CommandLineSwitchType Hyphen -EncodedCommandParamVariation E -Execute -ErrorAction Stop}</code></li><li><code>Tags: attack.execution, attack.t1059.001</code></li></ul><p class="meta">Suggested actions:</p><ul><li>Isolate the host immediately.</li><li>Analyze the encoded command string for malicious payloads.</li><li>Review user activity for HOST\Qween.</li></ul><details><summary>What the model saw (scrubbed)</summary><pre>Rule: Suspicious Execution of Powershell with Base64 (level: medium)
+Tags: attack.execution, attack.t1059.001
+ATT&amp;CK: T1059.001 PowerShell (tactic: execution)
+Asset criticality: low
+Times this rule fired on this host: 5
+Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ParentCommandLine: &quot;C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe&quot; 
+CommandLine: &quot;powershell.exe&quot; &amp; {Out-ATHPowerShellCommandLineParameter -CommandLineSwitchType Hyphen -EncodedCommandParamVariation E -Execute -ErrorAction Stop}
+User: HOST\Qween
+ParentImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</pre></details></section><section class="card esc"><h3>A0249 &middot; Powershell Create Scheduled Task</h3><p class="meta">rule level: medium &middot; asset: low &middot; verdict: suspicious (0.0) &middot; <b>decision: escalate</b></p><p>parse failure</p><p class="meta">Evidence cited:</p><ul></ul><p class="meta">Suggested actions:</p><ul><li>manual review</li></ul><details><summary>What the model saw (scrubbed)</summary><pre>Rule: Powershell Create Scheduled Task (level: medium)
+Tags: attack.privilege-escalation, attack.execution, attack.persistence, attack.t1053.005
+ATT&amp;CK: T1053.005 Scheduled Task (tactic: execution, persistence, privilege-escalation)
+Asset criticality: low
+Times this rule fired on this host: 12
+ScriptBlockText:     
+
+function New-ScheduledTaskTrigger
+{
+    [CmdletBinding(DefaultParameterSetName=&#x27;Once&#x27;, PositionalBinding=$false)]
+    
+    [OutputType([Microsoft.Management.Infrastructure.CimInstance])][OutputType(&#x27;Microsoft.Management.Infrastructure.CimInstance#MSFT_TaskTrigger&#x27;)][OutputType([Microsoft.Management.Infrastructure.CimInstance])][OutputType(&#x27;Microsoft.Management.Infrastructure.CimInstance#MSFT_TaskTrigger&#x27;)][OutputType([Microsoft.Management.Infrastructure.CimInstance])][OutputType(&#x27;Microsoft.Management.Infrastructure.CimInstance#MSFT_TaskTrigger&#x27;)][OutputType([Microsoft.Management.Infrastructure.CimInstance])][OutputType(&#x27;Microsoft.Management.Infrastructure.CimInstance#MSFT_TaskTrigger&#x27;)][OutputType([Microsoft.Management.Infrastructure.CimInstance])][OutputType(&#x27;Microsoft.Management.Infrastructure.CimInstance#MSFT_TaskTrigger&#x27;)]
+    param(
+    
+    [Parameter(ParameterSetName=&#x27;Daily&#x27;, Mandatory=$true, Position=0)]
+    [ValidateNotNull()]
+    [ValidateNotNullOrEmpty()]
+    [switch]
+    ${Daily},
+
+    [Parameter(ParameterSetName=&#x27;Daily&#x27;)]
+    [ValidateNotNull()]
+    [ValidateNotNullOrEmpty()]
+    [uint32]
+    ${DaysInterval},
+
+    [Parameter(ParameterSetName=&#x27;Daily&#x27;)]
+    [Parameter(ParameterSetName=&#x27;Logon&#x27;)]
+    [Parameter(ParameterSetName=&#x27;Once&#x27;)]
+    [Parameter(ParameterSetName=&#x27;Startup&#x27;)]
+    [Parameter(ParameterSetName=&#x27;Weekly&#x27;)]
+    [ValidateNotNull()]
+    [ValidateNotNullOrEmpty()]
+    [timespan]
+    ${RandomDelay},
+
+    [Parameter(ParameterSetName=&#x27;Daily&#x27;, Mandatory</pre></details></section><section class="card esc"><h3>A0310 &middot; Powershell Create Scheduled Task</h3><p class="meta">rule level: medium &middot; asset: low &middot; verdict: likely_malicious (0.95) &middot; <b>decision: escalate</b></p><p>The alert indicates a rule firing for &#x27;Powershell Create Scheduled Task&#x27;, which is associated with persistence and privilege escalation techniques. The script block text shows logic for auto-elevating privileges on Windows, which is often indicative of malicious activity.</p><p class="meta">Evidence cited:</p><ul><li><code>Rule: Powershell Create Scheduled Task (level: medium)</code></li><li><code>ATT&amp;CK: T1053.005 Scheduled Task (tactic: execution, persistence, privilege-escalation)</code></li></ul><p class="meta">Suggested actions:</p><ul><li>Isolate the affected host immediately.</li><li>Review the execution context and user account associated with this activity.</li><li>Analyze the full execution chain leading up to this script execution.</li></ul><details><summary>What the model saw (scrubbed)</summary><pre>Rule: Powershell Create Scheduled Task (level: medium)
+Tags: attack.privilege-escalation, attack.execution, attack.persistence, attack.t1053.005
+ATT&amp;CK: T1053.005 Scheduled Task (tactic: execution, persistence, privilege-escalation)
+Asset criticality: low
+Times this rule fired on this host: 12
+ScriptBlockText: function Invoke-SetupAtomicRunner {
+
+    [CmdletBinding(
+        SupportsShouldProcess = $true,
+        PositionalBinding = $false,
+        ConfirmImpact = &#x27;Medium&#x27;)]
+    Param(
+        [Parameter(Mandatory = $false)]
+        [switch]
+        $SkipServiceSetup,
+
+        [Parameter(Mandatory = $false)]
+        [switch]
+        $asScheduledtask
+    )
+
+    # ensure running with admin privs
+    if ($artConfig.OS -eq &quot;windows&quot;) {
+        # auto-elevate on Windows
+        $currentUser = New-Object Security.Principal.WindowsPrincipal $([Security.Principal.WindowsIdentity]::GetCurrent())
+        $testadmin = $currentUser.IsInRole([Security.Principal.WindowsBuiltinRole]::Administrator)
+        if ($testadmin -eq $false) {
+            Start-Process powershell.exe -Verb RunAs -ArgumentList (&#x27;-noprofile -noexit -file &quot;{0}&quot; -elevated&#x27; -f ($myinvocation.MyCommand.Definition))
+            exit $LASTEXITCODE
+        }
+    }
+    else {
+        # linux and macos check - doesn&#x27;t auto-elevate
+        if ((id -u) -ne 0 ) {
+            Throw &quot;You must run the Invoke-SetupAtomicRunner script as root&quot;
+            exit
+        }
+    }
+
+    if ($artConfig.basehostname.length -gt 15) { Throw &quot;The hostname for this machine (minus the GUID) must be 15 characters or less. Please rename this computer.&quot; }
+
+    #create AtomicRunner-Logs directories if they don&#x27;t exist
+    New-Item -ItemType Directory $artConfig.atomicLogsPath -ErrorAction Ignore
+    New-Item -ItemType Directory $artConfig.runnerFolder -Error</pre></details></section><section class="card esc"><h3>A0275 &middot; Change PowerShell Policies to an Insecure Level</h3><p class="meta">rule level: medium &middot; asset: low &middot; verdict: likely_malicious (0.95) &middot; <b>decision: escalate</b></p><p>The command line explicitly uses &#x27;-ExecutionPolicy Bypass&#x27; with PowerShell, which is a common technique used by adversaries to execute scripts without policy restrictions. This aligns with the ATT&amp;CK technique T1059.001.</p><p class="meta">Evidence cited:</p><ul><li><code>CommandLine: &quot;C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe&quot; -windowstyle hidden -ExecutionPolicy Bypass -File</code></li><li><code>Tags: attack.execution, attack.t1059.001</code></li></ul><p class="meta">Suggested actions:</p><ul><li>Investigate the script being executed by PowerShell.</li><li>Review the user &#x27;HOST\Qween&#x27; activity for further suspicious behavior.</li><li>Block execution of PowerShell with &#x27;-ExecutionPolicy Bypass&#x27; if not required for business operations.</li></ul><details><summary>What the model saw (scrubbed)</summary><pre>Rule: Change PowerShell Policies to an Insecure Level (level: medium)
+Tags: attack.execution, attack.t1059.001
+ATT&amp;CK: T1059.001 PowerShell (tactic: execution)
+Asset criticality: low
+Times this rule fired on this host: 10
+Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+ParentCommandLine: C:\WINDOWS\Explorer.EXE
+CommandLine: &quot;C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe&quot; -windowstyle hidden -ExecutionPolicy Bypass -File
+User: HOST\Qween
+ParentImage: C:\Windows\explorer.exe</pre></details></section><section class="card esc"><h3>A0205 &middot; Local Accounts Discovery</h3><p class="meta">rule level: low &middot; asset: low &middot; verdict: suspicious (0.8) &middot; <b>decision: escalate</b></p><p>The execution of &#x27;whoami.exe /all&#x27; is flagged under Local Accounts Discovery. This command, when run via PowerShell with bypass execution, suggests an attempt at system enumeration, which is a common discovery technique.</p><p class="meta">Evidence cited:</p><ul><li><code>CommandLine: &quot;C:\WINDOWS\system32\whoami.exe&quot; /all</code></li><li><code>ParentCommandLine: &quot;C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe&quot; -ExecutionPolicy Bypass -File ./generate_benign.ps1</code></li></ul><p class="meta">Suggested actions:</p><ul><li>Investigate the execution context of the PowerShell script &#x27;./generate_benign.ps1&#x27;.</li><li>Review the user &#x27;HOST\Qween&#x27; activity around the time of the alert.</li><li>Monitor for subsequent reconnaissance or lateral movement attempts.</li></ul><details><summary>What the model saw (scrubbed)</summary><pre>Rule: Local Accounts Discovery (level: low)
+Tags: attack.discovery, attack.t1033, attack.t1087.001
+ATT&amp;CK: T1033 System Owner/User Discovery (tactic: discovery); T1087.001 Local Account (tactic: discovery)
+Asset criticality: low
+Times this rule fired on this host: 37
+Image: C:\Windows\System32\whoami.exe
+ParentCommandLine: &quot;C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe&quot; -ExecutionPolicy Bypass -File ./generate_benign.ps1
+CommandLine: &quot;C:\WINDOWS\system32\whoami.exe&quot; /all
+User: HOST\Qween
+ParentImage: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</pre></details></section><section class="card esc"><h3>A0061 &middot; Potentially Suspicious Rundll32 Activity</h3><p class="meta">rule level: medium &middot; asset: medium &middot; verdict: likely_malicious (0.95) &middot; <b>decision: escalate</b></p><p>The alert shows rundll32.exe being executed with a command line that suggests an attempt to open a URL via a DLL, which is often indicative of malicious activity. Furthermore, the parent process was python executing a script named winpwnage.py, which strongly suggests an exploitation attempt.</p><p class="meta">Evidence cited:</p><ul><li><code>ParentCommandLine: python  winpwnage.py -u execute -i 9 -p c:\Windows\system32\cmd.exe</code></li><li><code>CommandLine: &quot;C:\Windows\System32\rundll32.exe&quot; ieframe.dll,OpenURL c:\users\USER\appdata\local\temp\ieframe.url</code></li><li><code>ATT&amp;CK: T1218.011 Rundll32 (tactic: stealth)</code></li></ul><p class="meta">Suggested actions:</p><ul><li>Isolate the host immediately.</li><li>Analyze the contents of winpwnage.py and ieframe.url.</li><li>Review user activity for the user HOST\IEUser.</li></ul><details><summary>What the model saw (scrubbed)</summary><pre>Rule: Potentially Suspicious Rundll32 Activity (level: medium)
+Tags: attack.stealth, attack.t1218.011
+ATT&amp;CK: T1218.011 Rundll32 (tactic: stealth)
+Asset criticality: medium
+Times this rule fired on this host: 4
+Image: C:\Windows\System32\rundll32.exe
+ParentCommandLine: python  winpwnage.py -u execute -i 9 -p c:\Windows\system32\cmd.exe
+CommandLine: &quot;C:\Windows\System32\rundll32.exe&quot; ieframe.dll,OpenURL c:\users\USER\appdata\local\temp\ieframe.url
+User: HOST\IEUser
+ParentImage: C:\Python27\python.exe</pre></details></section><section class="card esc"><h3>A0031 &middot; Schtasks Creation Or Modification With SYSTEM Privileges</h3><p class="meta">rule level: high &middot; asset: low &middot; verdict: likely_malicious (0.95) &middot; <b>decision: escalate</b></p><p>The alert indicates the creation of a scheduled task using SYSTEM privileges to execute &#x27;cmd.exe /c calc.exe&#x27;. This behavior aligns with persistence and privilege escalation techniques. The use of &#x27;calc.exe&#x27; as a payload is often used in initial stages of an attack.</p><p class="meta">Evidence cited:</p><ul><li><code>schtasks /create /tn &quot;T1053_005_OnStartup&quot; /sc onstart /ru system /tr &quot;cmd.exe /c calc.exe&quot;</code></li><li><code>ATT&amp;CK: T1053.005 Scheduled Task (tactic: execution, persistence, privilege-escalation)</code></li></ul><p class="meta">Suggested actions:</p><ul><li>Isolate the host immediately.</li><li>Investigate the user &#x27;HOST\Qween&#x27; for suspicious activity.</li><li>Review all scheduled tasks on the host for unauthorized entries.</li></ul><details><summary>What the model saw (scrubbed)</summary><pre>Rule: Schtasks Creation Or Modification With SYSTEM Privileges (level: high)
+Tags: attack.privilege-escalation, attack.execution, attack.persistence, attack.t1053.005
+ATT&amp;CK: T1053.005 Scheduled Task (tactic: execution, persistence, privilege-escalation)
+Asset criticality: low
+Times this rule fired on this host: 1
+Image: C:\Windows\System32\schtasks.exe
+ParentCommandLine: &quot;cmd.exe&quot; /c schtasks /create /tn &quot;T1053_005_OnLogon&quot; /sc onlogon /tr &quot;cmd.exe /c calc.exe&quot; &amp; schtasks /create /tn &quot;T1053_005_OnStartup&quot; /sc onstart /ru system /tr &quot;cmd.exe /c calc.exe&quot;
+CommandLine: schtasks  /create /tn &quot;T1053_005_OnStartup&quot; /sc onstart /ru system /tr &quot;cmd.exe /c calc.exe&quot;
+User: HOST\Qween
+ParentImage: C:\Windows\System32\cmd.exe</pre></details></section><section class="card esc"><h3>A0012 &middot; Malicious PowerShell Keywords</h3><p class="meta">rule level: medium &middot; asset: low &middot; verdict: likely_malicious (0.95) &middot; <b>decision: escalate</b></p><p>The alert indicates the presence of &#x27;Malicious PowerShell Keywords&#x27; and is tagged with T1059.001. The script block text contains extensive C# code utilizing P/Invoke calls to kernel32.dll functions like OpenProcess and VirtualAllocEx, which are commonly associated with process injection techniques.</p><p class="meta">Evidence cited:</p><ul><li><code>Rule: Malicious PowerShell Keywords (level: medium)</code></li><li><code>Tags: attack.execution, attack.t1059.001</code></li><li><code>ATT&amp;CK: T1059.001 PowerShell (tactic: execution)</code></li><li><code>ScriptBlockText: if (-not (&#x27;AtomicTestHarnesses_T1055_002.ProcessNativeMethods&#x27; -as [Type])) {</code></li><li><code>using System;using System.Runtime.InteropServices;namespace AtomicTestHarnesses_T1055_002 {</code></li><li><code>[DllImport(&quot;kernel32.dll&quot;, SetLastError = true)]public static extern IntPtr OpenProcess(</code></li><li><code>[DllImport(&quot;kernel32.dll&quot;, SetLastError = true)]public static extern bool IsWow64Process(</code></li><li><code>[DllImport(&quot;kernel32.dll&quot;, SetLastError = true)]public static extern IntPtr VirtualAllocEx(</code></li></ul><p class="meta">Suggested actions:</p><ul><li>Isolate the affected host immediately.</li><li>Initiate a full forensic investigation on the host.</li><li>Review surrounding process activity for signs of lateral movement or command and control.</li></ul><details><summary>What the model saw (scrubbed)</summary><pre>Rule: Malicious PowerShell Keywords (level: medium)
+Tags: attack.execution, attack.t1059.001
+ATT&amp;CK: T1059.001 PowerShell (tactic: execution)
+Asset criticality: low
+Times this rule fired on this host: 1
+ScriptBlockText: if (-not (&#x27;AtomicTestHarnesses_T1055_002.ProcessNativeMethods&#x27; -as [Type])) {
+    $TypeDef = @&#x27;
+using System;
+using System.Runtime.InteropServices;
+
+namespace AtomicTestHarnesses_T1055_002 {
+    [Flags]
+    public enum ProcessAccess {
+        PROCESS_CREATE_THREAD     = 0x00000002, // Required for: RtlCreateUserThread
+        PROCESS_VM_OPERATION      = 0x00000008, // Required for: VirtualAllocEx, VirtualProtectEx, WriteProcessMemory, RtlCreateUserThread
+        PROCESS_VM_READ           = 0x00000010, // Required for: RtlCreateUserThread
+        PROCESS_VM_WRITE          = 0x00000020, // Required for: VirtualProtectEx, RtlCreateUserThread
+        PROCESS_QUERY_INFORMATION = 0x00000400, // Required for: RtlCreateUserThread
+        PROCESS_ALL_ACCESS        = 0x001FFFFF
+    }
+
+    public enum PageProtection {
+        PAGE_READWRITE         = 0x04,
+        PAGE_EXECUTE_READ      = 0x20,
+        PAGE_EXECUTE_READWRITE = 0x40
+    }
+
+    public class ProcessNativeMethods {
+        [DllImport(&quot;kernel32.dll&quot;, SetLastError = true)]
+        public static extern IntPtr OpenProcess(
+            int processAccess,
+            bool bInheritHandle,
+            int processId);
+
+        [DllImport(&quot;kernel32.dll&quot;, SetLastError = true)]
+        public static extern bool IsWow64Process(
+            IntPtr hProcess,
+            ref bool Wow64Process);
+
+        [DllImport(&quot;kernel32.dll&quot;, SetLastError = true)]
+		public static extern IntPtr VirtualAllocEx(
+			IntPtr hProcess,
+			IntPtr lpAddress,
+		</pre></details></section><section class="card esc"><h3>A0011 &middot; Usage Of Web Request Commands And Cmdlets - ScriptBlock</h3><p class="meta">rule level: medium &middot; asset: low &middot; verdict: suspicious (0.85) &middot; <b>decision: escalate</b></p><p>The alert indicates the execution of a PowerShell script block that uses WebRequest commands to download and verify a file hash. This pattern is commonly associated with malware downloading payloads.</p><p class="meta">Evidence cited:</p><ul><li><code>Rule: Usage Of Web Request Commands And Cmdlets - ScriptBlock (level: medium)</code></li><li><code>ATT&amp;CK: T1059.001 PowerShell (tactic: execution)</code></li><li><code>ScriptBlockText: function Invoke-WebRequestVerifyHash ($url, $outfile, $hash) {</code></li><li><code>$ms.seek(0, [System.IO.SeekOrigin]::Begin) | Out-Null</code></li><li><code>New-Object System.Net.WebClient).OpenRead($url).copyto($ms)</code></li></ul><p class="meta">Suggested actions:</p><ul><li>Isolate the affected host immediately.</li><li>Analyze the source URL ($url) used in the script block.</li><li>Review process execution history for related suspicious activity.</li></ul><details><summary>What the model saw (scrubbed)</summary><pre>Rule: Usage Of Web Request Commands And Cmdlets - ScriptBlock (level: medium)
+Tags: attack.execution, attack.t1059.001
+ATT&amp;CK: T1059.001 PowerShell (tactic: execution)
+Asset criticality: low
+Times this rule fired on this host: 11
+ScriptBlockText: function Invoke-WebRequestVerifyHash ($url, $outfile, $hash) {
+    $success = $false
+    $null = @(
+        New-Item -ItemType Directory (Split-Path $outfile) -Force | Out-Null
+        $ms = New-Object IO.MemoryStream
+        [Net.ServicePointManager]::SecurityProtocol = ([Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls11 -bor [Net.SecurityProtocolType]::Tls12)
+        (New-Object System.Net.WebClient).OpenRead($url).copyto($ms)
+        $ms.seek(0, [System.IO.SeekOrigin]::Begin) | Out-Null
+        $actualHash = (Get-FileHash -InputStream $ms).Hash
+        if ( $hash -eq $actualHash) {
+            $ms.seek(0, [System.IO.SeekOrigin]::Begin) | Out-Null
+            $fileStream = New-Object IO.FileStream $outfile, ([System.IO.FileMode]::Create)
+            $ms.CopyTo($fileStream);
+            $fileStream.Close()
+            $success = $true
+        }
+        else {
+            Write-Host -ForegroundColor red &quot;File hash mismatch, expected: $hash, actual: $actualHash&quot;
+        }
+    )
+    $success
+}
+</pre></details></section></body></html>
