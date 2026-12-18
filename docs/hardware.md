@@ -1,27 +1,30 @@
-# Hardware & Benchmark Environment
+# Hardware and Benchmark Environment
 
-This document records the exact hardware, operating system, and runtime conditions used during TriageForge latency and throughput measurements.
+## Benchmark host
 
-## 1. Host Machine Specifications
-* **CPU Model:** Intel(R) Core(TM) i7-8650U CPU @ 1.90GHz 
-* **CPU Cores / Threads:** 4 Cores / 8 Logical Processors
-* **System RAM:** 15.85 GB
-* **GPU Model:** Intel(R) UHD Graphics 620 (128 MB)
-* **Dedicated VRAM:** N/A
-* **Storage Drive (Ollama Models):** Local disk C:
-* **Windows Edition & Build:**  Windows 11 Pro, Version 10.0.26300, Build 26300
+- CPU: Intel Core i7-8650U, 4 cores / 8 threads.
+- RAM: 15.85 GB.
+- GPU: Intel UHD Graphics 620; no dedicated GPU was used.
+- Operating system: Windows 11 Pro.
+- Ollama execution: CPU only.
+- Storage: Ollama models on the local C: drive.
 
-## 2. Power & System State During Timing
-* **Power Source:** Plugged in
-* **Windows Power Mode:** Best peformance
-* **VMware Workstation State:** VM Powered Off
-* **Browser Status:** Open with multiple tabs
-* **Other Active Background Apps:** VS Code, Chrome browser, Sticky notes.
+The benchmark host was not representative of a GPU-equipped production SOC environment.
 
-## 3. Ollama Execution & Model Loading State
-* **Ollama Version:** [e.g., 0.5.4]
-* **Hardware Offload (`ollama ps` PROCESSOR column):**
-  * `foundation-sec:8b-instruct`: 100% CPU, 5.6GB
-  * `qwen3.5:4b`: 100% CPU, 6.2GB
-  * `gpt-oss:20b`:  100% CPU, 13GB
+## Recorded runtime context
+
+- Development runs were recorded with Ollama 0.40.22.
+- The holdout run was recorded with Ollama 0.40.23.
+- Model digests remained pinned in [`eval/model_bench/locked_models.json`](../eval/model_bench/locked_models.json).
+- Ollama runtime versions are treated as separate environments in run manifests.
+
+## Performance implications
+
+CPU inference was slow. Recorded median latency included approximately:
+
+- Gemma4: 51 seconds on the development run and 73.67 seconds on the holdout.
+- Foundation-Sec: 139 seconds on the development run.
+- Qwen 3.5: 85–86 seconds on the development run.
+
+These measurements are evidence of CPU constraints and are not latency guarantees.
 
