@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: If you use this work, please cite it.
-title: "LLM-Assisted Multi Model SOC Alert Triage Pipeline Using Sigma and MITRE ATTACK"
+title: "TriageForge: A Multi-Model SOC Alert Triage Pipeline"
 authors:
   - family-names: Andenga
     given-names: Lydia
