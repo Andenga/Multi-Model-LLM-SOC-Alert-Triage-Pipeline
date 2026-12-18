@@ -1,13 +1,19 @@
 # Security Policy
 
-## Project Status & Disclaimer
-LLM-Assisted Multi Model SOC Alert Triage Pipeline Using Sigma and MITRE ATTACK is an academic and portfolio research prototype built to evaluate local LLMs for SOC alert triage. It is **not** a production security tool and should not be deployed in live enterprise environments without independent security hardening.
+## Project status
 
-## Local Execution & Data Handling
-* **Local-Only Inference:** All LLM inference runs locally via Ollama bound to `127.0.0.1` (`localhost`). No alert logs or telemetry are transmitted to external cloud APIs.
-* **Sensitive Artifacts:** Raw event logs (`.evtx`), local datasets, and raw model responses are excluded from version control via `.gitignore` and scanned prior to commit using Gitleaks.
+TriageForge is an academic and portfolio research prototype. It is not a production security tool and should not be deployed in a live enterprise environment without independent security review and hardening.
 
-## Reporting a Vulnerability
-If you discover a security issue or vulnerability in this repository:
-1. **Do not** open a public GitHub issue.
-2. Report it privately using GitHub's **Private Vulnerability Reporting** feature (under the **Security** tab of this repo) or by contacting me directly through Linkedin at Lydia Andenga.
+## Local execution and data handling
+
+- Ollama inference is intended to remain local and bound to `127.0.0.1`.
+- No external LLM API is required.
+- Raw EVTX files, alert datasets, embeddings, evidence, cache files, and raw model responses are excluded or should remain excluded from public repositories.
+- Prompt context is allowlisted and sanitized, but does not guarantee removal of every sensitive value in an attacker-controlled command or script block.
+- Static reports escape model and alert text before rendering.
+
+## Reporting a vulnerability
+
+Do not open a public issue for a suspected security vulnerability.
+
+Use GitHub Private Vulnerability Reporting under the Security tab, or contact the repository maintainer through GitHub.
