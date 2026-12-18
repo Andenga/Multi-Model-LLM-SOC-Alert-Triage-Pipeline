@@ -11,4 +11,7 @@ build-backend = 'setuptools.build_meta'
 where = ['src']
 
 [tool.ruff.lint]
-ignore = ["B008", "BLE001", "S110", "SIM115", "E501"]
+ignore = ["B008", "B023", "BLE001", "E501", "E731", "S110", "SIM115"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
