@@ -1,9 +1,9 @@
-temperature: 0
+﻿temperature: 0
 seed: 42
 stream: false
 format: json
 num_ctx: 4096
-num_predict: 300
+num_predict: 600
 top_p: 1.0
 top_k: 40
 repeat_penalty: 1.0
