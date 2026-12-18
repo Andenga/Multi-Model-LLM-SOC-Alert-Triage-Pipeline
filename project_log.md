@@ -200,3 +200,8 @@ Problem : 1. Because each alert takes ~2.5–3 minutes on CPU, running 100+ dev 
 
 
 
+• CV Project Summary:
+	• Built TriageForge, a local SOC alert triage pipeline pairing Sigma detections and MITRE ATT&CK enrichment with schema-validated LLMs (Gemma4-E4B, Foundation-Sec-8B, Qwen3.5-4B) and deterministic escalation backstops tested against 18 prompt-injection and RAG poisoning payloads.
+	• Achieved 100.0% recall (20/20 attacks detected, 0 missed) vs. 85.0% for a static Sigma medium+ baseline across a 120-alert holdout test split (272 total labeled Windows/Atomic Red Team alerts), publishing a dataset card, system card, failure analysis, and noisy-rule tuning guide.
+• Top Interview Answer ("Why not let the LLM auto-close alerts?"):
+	• "Logs contain attacker-controlled strings, and single-event telemetry often lacks full session context. In TriageForge, the LLM only acts as Tier-1 decision support: a deterministic policy layer always escalates high/critical rules, critical assets, or any output failing verbatim evidence or MITRE ATT&CK ID validation—blocking 17/18 prompt injections end-to-end even under an unguarded prompt."
