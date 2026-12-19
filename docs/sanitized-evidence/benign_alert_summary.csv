@@ -1,0 +1,20 @@
+rule_title,count
+Local Accounts Discovery,72
+Suspicious Group And Account Reconnaissance Activity Using Net.EXE,46
+Windows Shell/Scripting Processes Spawning Suspicious Programs,31
+Suspicious Execution of Systeminfo,24
+Potential In-Memory Execution Using Reflection.Assembly,18
+Suspicious Execution of Hostname,18
+Usage Of Web Request Commands And Cmdlets - ScriptBlock,14
+Wow6432Node Windows NT CurrentVersion Autorun Keys Modification,14
+User Logoff Event,12
+Non Interactive PowerShell Process Spawned,10
+Change PowerShell Policies to an Insecure Level,10
+Powershell Create Scheduled Task,10
+Suspicious Process Discovery With Get-Process,10
+Potential PowerShell Obfuscation Using Alias Cmdlets,9
+Suspicious PowerShell Get Current User,9
+PowerShell Write-EventLog Usage,9
+Suspicious Calculator Usage,8
+New Application in AppCompat,7
+Account Tampering - Suspicious Failed Logon Reasons,6
