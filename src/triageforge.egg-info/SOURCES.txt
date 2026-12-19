@@ -19,5 +19,7 @@ src/triageforge.egg-info/dependency_links.txt
 src/triageforge.egg-info/top_level.txt
 src/triageforge/providers/__init__.py
 src/triageforge/providers/ollama.py
+tests/test_core.py
+tests/test_multimodel.py
 tests/test_pipeline_safety.py
 tests/test_smoke.py
