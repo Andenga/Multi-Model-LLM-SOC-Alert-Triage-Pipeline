@@ -1,0 +1,10 @@
+strategy,n,missed,recall,fpr,queue_reduction,seconds_per_alert,invariant_violations
+single:foundation,152,0,1.0,1.0,0.0,139.52,0
+single:qwen,152,1,0.75,0.77,0.23,87.65,0
+single:gemma,152,0,1.0,1.0,0.0,51.84,0
+all_agree,152,0,1.0,1.0,0.0,279.0,0
+majority,152,0,1.0,1.0,0.0,279.0,0
+disagreement_escalation,152,0,1.0,1.0,0.0,279.0,0
+cascade_confirm,152,0,1.0,1.0,0.0,139.52,0
+cascade_route,152,0,1.0,1.0,0.0,191.36,0
+specialist_second_opinion,152,0,1.0,1.0,0.0,279.0,0

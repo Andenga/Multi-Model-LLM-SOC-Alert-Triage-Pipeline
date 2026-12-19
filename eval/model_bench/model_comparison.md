@@ -1,5 +1,9 @@
-|   rank | model_id                                | quant   |   repeats |   n |   missed_max |   missed_model_only_max |   recall |   precision |   fpr |    f1 |   pr_auc |   parse_fail |   evidence_fail |   technique_match |   p50_s |   p95_s |   max_s |   tok_per_s |   gen_tokens |   mem_gb |   vram_gb | eligible   |
-|-------:|:----------------------------------------|:--------|----------:|----:|-------------:|------------------------:|---------:|------------:|------:|------:|---------:|-------------:|----------------:|------------------:|--------:|--------:|--------:|------------:|-------------:|---------:|----------:|:-----------|
-|      1 | gemma4:e4b@dc35e8d9c606                 | Q4_K_M  |         1 | 152 |            0 |                       0 |     1    |       0.026 |  1    | 0.051 |    0.134 |            0 |           0.092 |              1    |   51.04 |   71.87 |   89.47 |         6.6 |          274 |     1.84 |         0 | True       |
-|      2 | foundation-sec:8b-instruct@f2800f91a552 | Q4_K_M  |         1 | 152 |            0 |                       0 |     1    |       0.026 |  1    | 0.051 |    0.04  |            0 |           0.191 |              0.75 |  139.31 |  176.64 |  211.64 |         2.6 |          349 |     5.2  |         0 | True       |
-|      3 | qwen3.5:4b@d8b0f5e9760c                 | Q4_K_M  |         1 | 152 |            1 |                       1 |     0.75 |       0.026 |  0.77 | 0.05  |    0.105 |            0 |           0.099 |              0.75 |   85.67 |  124.43 |  158.93 |         3.7 |          277 |     2.93 |         0 | False      |
+# Development Model Comparison
+
+| Rank | Model | Missed attacks | Recall | False-positive rate | Evidence failure | Median seconds |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | `gemma4:e4b` | 0 | 1.000 | 1.000 | 9.2% | 51.04 |
+| 2 | `foundation-sec:8b-instruct` | 0 | 1.000 | 1.000 | 19.1% | 139.31 |
+| 3 | `qwen3.5:4b` | 1 | 0.750 | 0.770 | 9.9% | 85.67 |
+
+Gemma4 was retained as the compact development winner. This does not imply that it is suitable for production deployment.
