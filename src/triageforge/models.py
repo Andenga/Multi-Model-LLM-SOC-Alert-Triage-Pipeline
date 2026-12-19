@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class Alert(BaseModel):
@@ -17,6 +17,8 @@ class Alert(BaseModel):
     context_events: list[str] = []   # optional neighbor events (see 4.6)
 
 class TriageVerdict(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+
     verdict: Literal['likely_malicious', 'suspicious', 'likely_benign']
     confidence: float = Field(ge=0, le=1)
     technique_id: str | None = None

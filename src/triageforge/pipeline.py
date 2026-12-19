@@ -84,7 +84,14 @@ def run(cfg):
     call = triage.PROVIDERS[cfg.provider]
     cache = Path('.cache')
     cache.mkdir(exist_ok=True)
-    sig = json.dumps({'settings': settings, 'digest': identity.get('digest')}, sort_keys=True)
+    sig = json.dumps({
+        'settings': settings,
+        'digest': identity.get('digest'),
+        'schema_sha256': manifest.sha256_file('config/json_schema_v1.json'),
+        'guard_sha256': manifest.sha256_file('src/triageforge/guard.py'),
+        'policy_sha256': manifest.sha256_file('src/triageforge/policy.py'),
+        'context_sha256': manifest.sha256_file('src/triageforge/context.py'),
+    }, sort_keys=True)
     warmed, mem, rows, raws = not local, {}, [], []
     const = {'run_id': run_id, 'tag': cfg.tag, 'repeat_number': cfg.repeat, 'model_name': cfg.model,
              'model_digest': identity.get('digest'), 'quantization': identity.get('quantization'),
