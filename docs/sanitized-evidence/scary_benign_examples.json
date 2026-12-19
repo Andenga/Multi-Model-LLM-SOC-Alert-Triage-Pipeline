@@ -1,0 +1,48 @@
+[
+  {
+    "alert_id": "A0003",
+    "timestamp": "2026-12-14T00:08:05Z",
+    "host": "LAB-HOST",
+    "rule_title": "Non Interactive PowerShell Process Spawned",
+    "rule_level": "low",
+    "rule_tags": ["attack.execution", "attack.t1059.001"],
+    "fields": {
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -ExecutionPolicy Bypass -File ./generate_benign.ps1",
+      "User": "USER"
+    },
+    "origin": "lab_benign",
+    "context_events": []
+  },
+  {
+    "alert_id": "A0004",
+    "timestamp": "2026-12-14T00:08:05Z",
+    "host": "LAB-HOST",
+    "rule_title": "Change PowerShell Policies to an Insecure Level",
+    "rule_level": "medium",
+    "rule_tags": ["attack.execution", "attack.t1059.001"],
+    "fields": {
+      "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "ParentImage": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+      "CommandLine": "powershell.exe -ExecutionPolicy Bypass -File ./generate_benign.ps1",
+      "User": "USER"
+    },
+    "origin": "lab_benign",
+    "context_events": []
+  },
+  {
+    "alert_id": "A0005",
+    "timestamp": "2026-12-14T00:08:11Z",
+    "host": "LAB-HOST",
+    "rule_title": "Potential PowerShell Obfuscation Using Alias Cmdlets",
+    "rule_level": "low",
+    "rule_tags": ["attack.execution", "attack.stealth", "attack.t1027", "attack.t1059.001"],
+    "fields": {
+      "ScriptBlockText": "PowerShell module loading and YAML serialization activity from a benign lab script.",
+      "User": "USER"
+    },
+    "origin": "lab_benign",
+    "context_events": []
+  }
+]
