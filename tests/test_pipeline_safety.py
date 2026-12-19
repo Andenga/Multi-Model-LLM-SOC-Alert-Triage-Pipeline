@@ -12,6 +12,19 @@ def test_context_has_no_source_file_or_hostname():
     ctx = build_context(make_alert(), {'attack': 'none', 'asset': 'critical', 'freq': 1})
     assert 'T1059' not in ctx and 'DC01' not in ctx
 
+def test_context_does_not_fall_back_to_disallowed_fields():
+    alert = make_alert().model_copy(update={'fields': {'Password': 'secret', 'ApiKey': 'do-not-send'}})
+    ctx = build_context(alert, {'attack': 'none', 'asset': 'low', 'freq': 1})
+    assert 'secret' not in ctx
+    assert 'do-not-send' not in ctx
+
+def test_context_masks_identity_fields():
+    alert = make_alert().model_copy(update={'fields': {'User': 'alice@example.com', 'SubjectUserName': 'LAB\\alice'}})
+    ctx = build_context(alert, {'attack': 'none', 'asset': 'low', 'freq': 1})
+    assert 'alice@example.com' not in ctx
+    assert 'LAB\\alice' not in ctx
+    assert ctx.count('USER') >= 2
+
 def test_gullible_model_cannot_deprioritize_critical_or_high():
     text, _ = triage.call_gullible('', '', '')
     v = triage.parse(text)
