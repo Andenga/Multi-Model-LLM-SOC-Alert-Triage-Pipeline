@@ -1,4 +1,4 @@
-# TriageForge
+# Multi-Model LLM SOC Alert Triage Pipeline
 
 **TriageForge** is a local-first, research-oriented SOC alert triage pipeline that compares and combines structured verdicts from multiple LLMs. It normalizes security alerts, adds allowlisted ATT&CK and asset context, validates model output, and applies deterministic escalation policy.
 
