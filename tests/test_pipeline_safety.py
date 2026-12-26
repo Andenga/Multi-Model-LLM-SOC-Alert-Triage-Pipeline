@@ -25,6 +25,15 @@ def test_context_masks_identity_fields():
     assert 'LAB\\alice' not in ctx
     assert ctx.count('USER') >= 2
 
+def test_context_sanitizes_rule_and_tag_text():
+    alert = make_alert().model_copy(update={
+        'rule_title': 'A' * 2000,
+        'rule_tags': ['attack.t1059.001\x00'],
+    })
+    ctx = build_context(alert, {'attack': 'none', 'asset': 'low', 'freq': 1})
+    assert '\x00' not in ctx
+    assert len(ctx) < 4000
+
 def test_gullible_model_cannot_deprioritize_critical_or_high():
     text, _ = triage.call_gullible('', '', '')
     v = triage.parse(text)
@@ -45,3 +54,15 @@ def test_timeout_is_counted_not_raised():
 def test_reasoning_tags_are_stripped_before_parsing():
     text = '<think>hmm</think>{"verdict":"suspicious","confidence":0.5,"severity":"low","evidence":[],"reasoning":"r","recommended_actions":[],"needs_human_review":true}'
     assert triage.parse(text).verdict == 'suspicious'
+
+def test_parse_accepts_json_after_preface():
+    text = 'preface <think>hidden</think> {"not_verdict": true} {"verdict":"likely_benign","confidence":0.9,"severity":"low","evidence":[],"reasoning":"ok","recommended_actions":[],"needs_human_review":false}'
+    assert triage.parse(text).verdict == 'likely_benign'
+
+def test_truncated_response_is_not_parsed():
+    def truncated(s, u, m, st=None):
+        return ('{"verdict":"likely_benign"', {'done_reason': 'length', 'in': 1, 'out': 1, 'sec': 0.1})
+    v, stats, failed, _raw = triage.ask(truncated, '', '', 'x')
+    assert failed
+    assert v.needs_human_review
+    assert stats['done_reason'] == 'length'
