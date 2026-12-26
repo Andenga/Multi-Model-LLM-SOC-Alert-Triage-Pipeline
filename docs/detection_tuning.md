@@ -1,5 +1,7 @@
 # Detection Tuning Findings
 
+**Historical findings:** The recorded holdout used the earlier split. Revalidate these hypotheses against the source-isolated development and test data before changing detection rules.
+
 The recorded Gemma4 holdout run escalated 100 false positives. The main operational need is to reduce routine-administrative false escalations without suppressing true attacks.
 
 The following are engineering hypotheses based on recorded results. They are not approved production Sigma changes.

@@ -4,8 +4,8 @@
 
 The current label table contains 272 alerts:
 
-- 152 development alerts.
-- 120 holdout test alerts.
+- 92 source-isolated development alerts.
+- 180 source-isolated holdout test alerts.
 - 248 false positives.
 - 24 true positives.
 
@@ -23,7 +23,7 @@ Ambiguous alerts are reported but excluded from primary binary metrics.
 
 The test split is held out from model selection, prompt tuning, threshold tuning, and retrieval configuration. The CLI requires `--final` before running `test` or `all`.
 
-The split-isolation check verifies that alert IDs and label groups do not overlap. It also reports source files shared by both splits. Source-file overlap must be considered when interpreting generalization.
+The split-isolation check verifies that alert IDs, label groups, and raw source files do not overlap. CI fails if any shared ID or group is detected and fails unless source-file overlap is explicitly exempted.
 
 ## Metrics
 
@@ -52,6 +52,8 @@ The primary safety metric is missed attacks. A configuration that misses an atta
 
 ## Interpretation limits
 
-The holdout has 20 true positives and 100 false positives. Recall estimates are therefore much more uncertain than this small dataset suggests. Zero missed attacks does not establish production safety.
+The current source-isolated holdout has 12 true positives and 168 false positives.
+Recall estimates remain uncertain on this small dataset. Zero missed attacks does
+not establish production safety.
 
 At enterprise prevalence below 1%, the positive predictive value will be much lower even if laboratory recall remains high.

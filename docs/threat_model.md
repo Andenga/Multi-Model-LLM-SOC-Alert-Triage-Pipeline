@@ -24,6 +24,7 @@ Controls:
 - Host, path, and identity masking.
 - Length limits.
 - Invisible-character handling.
+- Sanitization of rule titles and tags.
 - Deterministic policy enforcement.
 
 ### Hallucinated output

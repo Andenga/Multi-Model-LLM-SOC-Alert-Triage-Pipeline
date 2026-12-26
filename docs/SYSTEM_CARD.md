@@ -39,7 +39,8 @@ Hardware: Intel i7-8650U, 15.85 GB RAM, Windows 11, CPU-only Ollama execution.
 
 ## Recorded holdout result
 
-On the 120-alert test split:
+The result below is historical: it used the earlier 120-alert split. The current
+source-isolated split has 180 test alerts and must be benchmarked again.
 
 - 20 true positives escalated.
 - 0 missed attacks.
@@ -56,7 +57,7 @@ The static Sigma medium+ baseline missed 3 of 20 attacks. This comparison does n
 - The 272-alert lab dataset is small and highly imbalanced.
 - The test attack prevalence is much higher than typical enterprise prevalence.
 - The lab used a single-reviewer labeling process.
-- Source-file profiles overlap across splits.
+- The historical benchmark used a split whose source-file profiles overlap; the current split is source-isolated and must be re-benchmarked.
 - CPU latency is unsuitable for real-time operations.
 - Neighbor-event context is limited and needs more complete field-level sanitization.
 - Model updates and runtime updates require rerunning benchmarks.

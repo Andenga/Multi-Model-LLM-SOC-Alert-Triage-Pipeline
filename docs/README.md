@@ -1,5 +1,7 @@
 # Documentation Index
 
+The repository uses a source-isolated label split: 92 development alerts and 180 holdout alerts. The historical 152-development/120-holdout benchmark remains documented but must not be compared directly until models are rerun against the revised split.
+
 ## Scope and safety
 
 - [System card](SYSTEM_CARD.md)

@@ -20,9 +20,15 @@
 
 ## Holdout isolation
 
-- **Decision:** Require `--final` before test-split execution.
+- **Decision:** Require `--final` before test-split execution and split by source file.
 - **Reason:** Prevent accidental tuning against the final holdout.
-- **Evidence:** [`src/triageforge/cli.py`](../src/triageforge/cli.py) and [`eval/test_runs.log`](../eval/test_runs.log).
+- **Evidence:** [`src/triageforge/cli.py`](../src/triageforge/cli.py), [`scripts/split_labels.py`](../scripts/split_labels.py), [`scripts/check_leakage.py`](../scripts/check_leakage.py), and [`eval/test_runs.log`](../eval/test_runs.log).
+
+## Cache integrity
+
+- **Decision:** Include pipeline, prompt, split, retrieval, and data hashes in cache fingerprints; validate and atomically replace cache entries.
+- **Reason:** Prevent stale or partial cached model results from contaminating benchmark runs.
+- **Evidence:** [`src/triageforge/pipeline.py`](../src/triageforge/pipeline.py).
 
 ## Development-only retrieval
 

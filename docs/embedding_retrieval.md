@@ -33,4 +33,6 @@ Evidence validation always uses the current alert context, never retrieved refer
 
 ## Operational findings
 
+Retrieval results also need to be rerun after source-file-isolated splitting.
+
 The recorded retrieval experiment increased latency while not providing a measurable precision improvement on the development benchmark. Retrieval remains optional and experimental.

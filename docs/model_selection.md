@@ -12,6 +12,8 @@ The registry is [`config/models.yaml`](../config/models.yaml). Exact identities 
 
 ## Development benchmark
 
+**Historical benchmark:** This table used the earlier development split and predates source-file isolation.
+
 On 152 development alerts:
 
 | Model | Missed attacks | Recall | FPR | Evidence failure | Median seconds |
