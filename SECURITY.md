@@ -11,6 +11,7 @@ TriageForge is an academic and portfolio research prototype. It is not a product
 - Raw EVTX files, alert datasets, embeddings, evidence, cache files, and raw model responses are excluded or should remain excluded from public repositories.
 - Prompt context is allowlisted and sanitized, but does not guarantee removal of every sensitive value in an attacker-controlled command or script block.
 - Static reports escape model and alert text before rendering.
+- Cache entries are written atomically and validated before use. Cache and raw response artifacts must remain private.
 
 ## Reporting a vulnerability
 

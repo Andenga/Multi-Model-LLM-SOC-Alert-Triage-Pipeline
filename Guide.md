@@ -30,8 +30,8 @@ The benchmark project was exercised on an Intel i7-8650U, 15.85 GB RAM, Windows 
 ## 2. Clone and install
 
 ```powershell
-git clone https://github.com/Andenga/LLM-Assisted-Multi-Model-SOC-Alert-Triage-Pipeline-Using-Sigma-and-MITRE-ATTACK.git
-cd LLM-Assisted-Multi-Model-SOC-Alert-Triage-Pipeline-Using-Sigma-and-MITRE-ATTACK
+git clone https://github.com/Andenga/Multi-Model-LLM-SOC-Alert-Triage-Pipeline.git
+cd Multi-Model-LLM-SOC-Alert-Triage-Pipeline
 
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -47,6 +47,9 @@ python -c "import triageforge"
 python -m pytest
 python -m ruff check .
 python -m pip check
+python -m compileall -q src tests scripts eval
+python scripts/check_leakage.py
+python scripts/demo.py
 ```
 
 ## 3. Install and configure Ollama
@@ -121,6 +124,7 @@ The context builder does not fall back to arbitrary alert fields. Disallowed fie
 Supported identity fields are replaced with `USER`. Hostnames are replaced with `HOST`, and `C:\Users\<name>` paths are normalized to `C:\Users\USER`.
 
 Alert fields, neighbor events, and rule text remain potentially attacker-controlled. Neighbor text is sanitized, normalized, limited to 300 characters per event, and wrapped as untrusted data in prompts.
+Rule titles and tags are also sanitized and length-limited before prompt insertion.
 
 The verdict model has `extra='forbid'`, and [`config/json_schema_v1.json`](config/json_schema_v1.json) rejects extra properties.
 
@@ -144,7 +148,7 @@ For lab activity, preserve the timing and cleanup boundaries needed to distingui
 - False positives outside the relevant attack window.
 - Ambiguous activity that cannot be confidently classified.
 
-Labels are stored in [`data/labels.csv`](data/labels.csv). The current label table contains 272 records: 152 development alerts and 120 test alerts, including 248 false positives and 24 true positives.
+Labels are stored in [`data/labels.csv`](data/labels.csv). After source-file-isolated splitting, the current label table contains 272 records: 92 development alerts and 180 test alerts, including 248 false positives and 24 true positives. The split removes shared alert IDs, groups, and source files.
 
 ## 7. Run a mock pipeline
 
@@ -210,7 +214,8 @@ Every run creates a directory below [`eval/results/runs/`](eval/results/runs/) c
 - Alert and label hashes.
 - Python and platform information.
 
-Cached responses are keyed by provider, model, digest, inference settings, prompt, alert context, and hashes of the schema, guard, policy, and context implementation.
+Cached responses are keyed by provider, model, digest, inference settings, prompt, alert context, retrieval settings, alert/label hashes, threshold, enrichment/guard modes, and hashes of the schema, guard, policy, and context implementation. Cached JSON is checked for valid Pydantic verdict and metadata fields before use. Writes are atomic, and corrupted or partial cache entries are ignored and rebuilt.
+Run directories use collision-resistant UTC timestamps so repeated runs can coexist.
 
 Use `--no-cache` for repeatability and benchmark runs.
 
@@ -226,7 +231,7 @@ Use the development split for:
 
 Do not tune against the test split.
 
-Development and test alert IDs and groups should remain disjoint. Source-file overlap, if present, should be separately assessed and documented.
+Development and test alert IDs, groups, and source files are checked by `scripts/check_leakage.py`. CI fails on shared IDs or groups and on source-file overlap. Source-file overlap should not be allowed between splits.
 
 Run a final test pass only after the configuration is frozen:
 
@@ -347,7 +352,7 @@ python -m compileall -q src tests scripts eval
 python scripts/check_leakage.py
 ```
 
-CI runs the dependencies, editable package installation, Ruff, and pytest on Python 3.12.
+CI runs on Python 3.11 and 3.12. It installs dependencies and the editable package, then runs Ruff, compilation, `pip check`, the mock demo, the source-isolation/label leakage checker, and pytest.
 
 CI tests use mock providers and local unit fixtures. They do not require Ollama or a live model.
 
@@ -372,7 +377,7 @@ TriageForge should remain a decision-support research tool because:
 - The dataset is small and highly imbalanced.
 - Lab prevalence does not represent enterprise prevalence.
 - CPU latency is too slow for real-time SOC queues.
-- Source-file overlap may share evidence profiles.
+- Historical benchmark source-file overlap is a limitation; the revised split eliminates it and requires rerunning benchmarks.
 - Neighbor-event context needs stronger field-level sanitization.
 - Model behavior varies across repeats and versions.
 - Queue reduction may be zero when the model conservatively escalates benign lookalikes.

@@ -4,6 +4,8 @@
 
 The project evaluated local Ollama models on a 272-alert lab dataset containing 248 false positives and 24 true positives.
 
+**Historical result:** This holdout was produced with the earlier alert/group split. It is superseded for dataset-comparison purposes by the new source-file-isolated 92-development/180-test split.
+
 The 120-alert holdout run used:
 
 - Gemma4 E4B.

@@ -15,19 +15,21 @@ TriageForge is implemented as a local-first research pipeline for SOC alert tria
 
 ## Recorded results
 
-- Development: 152 alerts.
-- Holdout: 120 alerts.
-- 20 holdout true positives.
-- 100 holdout false positives.
-- Gemma4 holdout recall: 100%.
-- Gemma4 holdout missed attacks: 0.
-- Gemma4 holdout queue reduction: 0%.
+- Historical development benchmark: 152 alerts.
+- Historical holdout benchmark: 120 alerts.
+- Historical holdout: 20 true positives and 100 false positives.
+- Historical Gemma4 holdout recall: 100%.
+- Historical Gemma4 holdout missed attacks: 0.
+- Historical Gemma4 holdout queue reduction: 0%.
+- Revised source-isolated dataset: 92 development alerts and 180 holdout alerts.
+- Revised split: 248 false positives and 24 true positives overall.
 
 ## Current quality status
 
-- 16 tests passed after the documented dependency installation.
+- 21 tests pass.
 - Ruff passed.
 - `pip check` passed.
-- Development and holdout alert IDs do not overlap.
-- Development and holdout groups do not overlap.
-- Source-file overlap remains present and should be considered during interpretation.
+- Development and holdout alert IDs, groups, and source files do not overlap.
+- CI validates the split on Python 3.11 and 3.12.
+- Cache JSON uses atomic writes and Pydantic validation.
+- Revised split model benchmarks still need to be rerun.

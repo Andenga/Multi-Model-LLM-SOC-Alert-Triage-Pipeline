@@ -14,6 +14,8 @@ This repository is an academic and portfolio prototype. It is not a production S
 - **Local Ollama inference**: Supports Foundation-Sec, Qwen, and Gemma model configurations without an external LLM API.
 - **Development-only retrieval**: Optional Nomic embeddings provide historical alert context with group and label leakage controls.
 - **Reproducible runs**: Each run records model identity, configuration, prompt and data hashes, and raw responses.
+- **Source-isolated evaluation**: Split checks reject shared alert IDs, groups, and raw source files.
+- **Atomic caching**: Cached verdicts use collision-safe run IDs and validated, atomic JSON writes.
 - **Benchmark and evaluation tooling**: Repeatability, model comparison, ensembles, confidence intervals, and retrieval ablations.
 - **Static HTML reports**: Alert-level reports are generated with escaped model and alert text.
 
@@ -157,13 +159,15 @@ Each run creates a directory under `eval/results/runs/` containing:
 - `results.csv`: per-alert verdicts and policy decisions
 - `raw_responses.jsonl`: model responses and provider statistics
 
-The cache key includes provider, model digest, inference settings, prompt, alert context, and implementation/guard/policy/schema hashes. Use `--no-cache` for repeatable benchmark runs.
+The cache key includes provider, model digest, inference settings, prompt, alert context, retrieval settings, split-isolation implementation, and implementation/guard/policy/schema hashes. Cache files are validated before use and written atomically. Use `--no-cache` for repeatable benchmark runs.
 
 ## Evaluation
 
 The repository includes scripts for model comparison, prompt and retrieval experiments, ensembles, consistency checks, and statistical evaluation.
 
 ### Recorded Laboratory Results
+
+The benchmark figures below are historical results produced before the source-file isolation update. The current source-isolated split contains 92 development alerts and 180 holdout alerts. The historical models and latency values were not re-benchmarked against this revised split.
 
 The development benchmark contained 152 labeled alerts. The final 120-alert holdout contained 20 true positives and 100 false positives.
 
@@ -190,7 +194,7 @@ The recorded Gemma4 holdout result was conservative:
 
 At temperature zero on the repeated development subset, Gemma4 and Foundation-Sec had 100% identical verdict and decision repeats. Qwen 3.5 had 100% identical verdict repeats and 90.5% identical decision repeats.
 
-These are laboratory findings on a small, imbalanced, source-overlap-aware dataset, not enterprise performance estimates. Gemma4's 100% recall did not reduce the holdout queue and is not proof of production safety. The full benchmark is documented in [eval/results.md](eval/results.md) and [results.md](results.md).
+These are historical laboratory findings on a small, imbalanced, source-overlap-bearing dataset, not enterprise performance estimates. Gemma4's 100% recall did not reduce the holdout queue and is not proof of production safety. The full historical benchmark is documented in [eval/results.md](eval/results.md) and [results.md](results.md).
 
 ```powershell
 # Compare configured models
@@ -270,7 +274,7 @@ python -m compileall -q src tests scripts eval
 python scripts/check_leakage.py
 ```
 
-CI uses mock providers and local fixtures, so it does not require Ollama or live external model credentials.
+CI tests Python 3.11 and 3.12 using mock providers and local fixtures, so it does not require Ollama or live external model credentials. CI runs tests, Ruff, compilation, dependency checks, the mock demo, and the leakage checker.
 
 ## Documentation
 
