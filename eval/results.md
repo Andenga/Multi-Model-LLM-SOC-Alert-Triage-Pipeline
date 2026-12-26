@@ -2,6 +2,8 @@
 
 ## Development benchmark
 
+**Historical benchmark:** These counts come from the earlier 152-development/120-holdout split and should not be treated as results for the revised source-isolated split.
+
 The development benchmark contained 152 labeled alerts.
 
 | Model | Missed attacks | Recall | False-positive rate | Evidence failure | Median seconds |

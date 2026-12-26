@@ -12,6 +12,8 @@ The exact digests are locked in `eval/model_bench/locked_models.json`.
 
 ## Development protocol
 
+- Rerun model comparisons after source-file-isolated splitting.
+
 - Run full development comparison one pass per model.
 - Run repeated temperature-zero tests on `eval/dev30.csv`.
 - Use cached runs for exploratory work and uncached runs for benchmark evidence.

@@ -1,5 +1,7 @@
 # TriageForge Holdout Failure Analysis
 
+**Historical analysis:** This failure analysis describes the earlier 120-alert holdout. The revised source-isolated holdout has 180 test alerts and has not yet been benchmarked.
+
 The Gemma4 holdout run contained 20 true positives and 100 false positives.
 
 ## Missed attacks

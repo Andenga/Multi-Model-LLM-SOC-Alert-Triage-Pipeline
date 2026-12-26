@@ -2,9 +2,12 @@
 
 ## Frozen holdout
 
+This is the historical frozen holdout plan and benchmark. It predates source-file-isolated splitting and must not be compared directly with the revised split without rerunning models.
+
 - Dataset: `data/alerts/all_alerts.jsonl`
 - Labels: `data/labels.csv`
-- Holdout: 120 test alerts
+- Holdout: 180 source-isolated test alerts
+- Development: 92 source-isolated alerts
 - Ambiguous alerts: excluded from binary metrics
 - Policy threshold: 0.85
 - Retrieval: excluded from headline holdout runs
