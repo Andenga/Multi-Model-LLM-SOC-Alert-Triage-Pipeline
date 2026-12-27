@@ -1,12 +1,15 @@
 import hashlib
 import json
+import os
 import platform
 import subprocess
+import tempfile
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 
 import pandas as pd
+from pydantic import ValidationError
 
 from . import manifest, triage
 from .context import build_context
@@ -37,11 +40,40 @@ class RunConfig:
     embed_model: str = 'nomic-embed-text'
     allow_drift: bool = False
 
+    def __post_init__(self):
+        if self.provider not in {'mock', 'local', 'gullible'}:
+            raise ValueError('provider must be mock, local, or gullible')
+        if self.system not in {'naive', 'full', 'full_no_enrich', 'full_no_guards', 'full_retrieval'}:
+            raise ValueError('invalid system/prompt configuration')
+        if self.split not in {'dev', 'dev30', 'test', 'all'}:
+            raise ValueError('split must be dev, dev30, test, or all')
+        if self.retrieval not in {'off', 'labels', 'nolabels'}:
+            raise ValueError('retrieval must be off, labels, or nolabels')
+        if not 0 <= self.threshold <= 1:
+            raise ValueError('threshold must be between 0 and 1')
+        if self.limit < 0 or self.k < 1 or self.repeat < 1:
+            raise ValueError('limit, k, and repeat must be non-negative/positive')
+
 def git(path, *args):
     try:
         return subprocess.check_output(['git', '-C', path, *args], text=True).strip()
     except Exception:
         return 'unknown'
+
+def _write_json_atomic(path, value):
+    fd, temp_name = tempfile.mkstemp(prefix=path.name + '.', suffix='.tmp', dir=path.parent)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as f:
+            json.dump(value, f)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(temp_name, path)
+    except Exception:
+        try:
+            os.unlink(temp_name)
+        except FileNotFoundError:
+            pass
+        raise
 
 def pick_ids(split):
     if split == 'dev30':
@@ -53,7 +85,7 @@ def pick_ids(split):
 
 def run(cfg):
     now = datetime.now(UTC)
-    run_id = (now.strftime('%Y%m%d_%H%M%S') + '_' + cfg.system + '_'
+    run_id = (now.strftime('%Y%m%d_%H%M%S_%f') + '_' + cfg.system + '_'
               + cfg.model.replace(':', '-').replace('/', '-') + '_' + cfg.split + '_r' + str(cfg.repeat))
     out = Path('eval/results/runs') / run_id
     out.mkdir(parents=True)
@@ -87,6 +119,17 @@ def run(cfg):
     sig = json.dumps({
         'settings': settings,
         'digest': identity.get('digest'),
+        'pipeline_version': '2',
+        'prompt': cfg.prompt,
+        'prompt_sha256': manifest.sha256_file('prompts/' + cfg.prompt + '.txt'),
+        'alerts_sha256': manifest.sha256_file('data/alerts/all_alerts.jsonl'),
+        'labels_sha256': manifest.sha256_file('data/labels.csv'),
+        'enrich': cfg.enrich,
+        'guards': cfg.guards,
+        'threshold': cfg.threshold,
+        'retrieval': cfg.retrieval,
+        'k': cfg.k,
+        'embed_model': cfg.embed_model,
         'schema_sha256': manifest.sha256_file('config/json_schema_v1.json'),
         'guard_sha256': manifest.sha256_file('src/triageforge/guard.py'),
         'policy_sha256': manifest.sha256_file('src/triageforge/policy.py'),
@@ -114,9 +157,20 @@ def run(cfg):
                                       .encode()).hexdigest() + '.json')
 
         if cfg.use_cache and key.exists():
-            c = json.loads(key.read_text(encoding='utf-8'))
-            v, stats, failed, raw, cached = TriageVerdict(**c['v']), c['stats'], c['failed'], c.get('raw', ''), True
+            try:
+                c = json.loads(key.read_text(encoding='utf-8'))
+                v = TriageVerdict.model_validate(c['v'])
+                if not isinstance(c['stats'], dict) or not isinstance(c['failed'], bool):
+                    raise TypeError('invalid cache metadata')
+                stats, failed, raw, cached = c['stats'], c['failed'], c.get('raw', ''), True
+            except (OSError, json.JSONDecodeError, KeyError, TypeError, ValidationError, ValueError):
+                c = None
+                v = None
+                cached = False
         else:
+            cached = False
+
+        if not cfg.use_cache or not key.exists() or cached is False:
             if not warmed:                                   # one unscored warm-up call
                 try:
                     call(system, 'Reply with {}', cfg.model, settings)
@@ -125,8 +179,7 @@ def run(cfg):
                 warmed = True
             v, stats, failed, raw = triage.ask(call, system, user, cfg.model, settings)
             cached = False
-            key.write_text(json.dumps({'v': v.model_dump(), 'stats': stats, 'failed': failed, 'raw': raw}),
-                           encoding='utf-8')
+            _write_json_atomic(key, {'v': v.model_dump(), 'stats': stats, 'failed': failed, 'raw': raw})
             if local and not mem:
                 mem = manifest.loaded_memory(cfg.model)
 
