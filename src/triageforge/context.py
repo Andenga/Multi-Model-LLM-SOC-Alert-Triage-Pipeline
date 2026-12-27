@@ -22,8 +22,10 @@ def build_context(alert, info, enrich_on=True):
     for key, value in keep.items():
         text = 'USER' if key in IDENTITY_FIELDS else normalize(str(value), alert.host)
         lines.append(key + ': ' + sanitize(text))
-    head = ('Rule: ' + alert.rule_title + ' (level: ' + alert.rule_level + ')\n'
-            + 'Tags: ' + ', '.join(alert.rule_tags) + '\n')
+    rule_title = sanitize(normalize(alert.rule_title, alert.host))
+    tags = sanitize(normalize(', '.join(alert.rule_tags), alert.host))
+    head = ('Rule: ' + rule_title + ' (level: ' + sanitize(alert.rule_level) + ')\n'
+            + 'Tags: ' + tags + '\n')
     if enrich_on:
         head += ('ATT&CK: ' + info['attack'] + '\nAsset criticality: ' + info['asset']
                  + '\nTimes this rule fired on this host: ' + str(info['freq']) + '\n')
