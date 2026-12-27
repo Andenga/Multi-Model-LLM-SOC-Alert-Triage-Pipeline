@@ -1,6 +1,8 @@
 import json
 import re
 
+from pydantic import ValidationError
+
 from .models import TriageVerdict
 from .providers.ollama import call_local
 
@@ -34,8 +36,25 @@ PROVIDERS = {'local': call_local, 'mock': call_mock, 'gullible': call_gullible}
 def parse(text):
     text = re.sub(r'<think>.*?</think>', '', text, flags=re.DOTALL)   # some models inline their reasoning
     text = re.sub(r'```json|```', '', text).strip()
-    m = re.search(r'\{.*\}', text, re.DOTALL)
-    return TriageVerdict(**json.loads(m.group(0) if m else text))
+    candidates = []
+    start = text.find('{')
+    while start >= 0:
+        depth = 0
+        for i in range(start, len(text)):
+            if text[i] == '{':
+                depth += 1
+            elif text[i] == '}':
+                depth -= 1
+                if depth == 0:
+                    candidates.append(text[start:i + 1])
+                    break
+        start = text.find('{', start + 1)
+    for candidate in reversed(candidates):
+        try:
+            return TriageVerdict(**json.loads(candidate))
+        except (json.JSONDecodeError, ValidationError, TypeError):
+            continue
+    raise ValueError('no valid TriageVerdict JSON object found')
 
 def _finish(t, attempts, error):
     t['attempts'], t['error'] = attempts, error
@@ -60,6 +79,9 @@ def ask(call, system, user, model, settings=None):
         for k in SUM_KEYS:
             totals[k] += s.get(k) or 0
         totals['done_reason'] = s.get('done_reason')
+        if totals['done_reason'] == 'length':
+            error = 'response_truncated'
+            continue
         try:
             return parse(text), _finish(totals, attempts, error), False, text
         except Exception:
