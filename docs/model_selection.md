@@ -37,3 +37,23 @@ These results describe the recorded subset and CPU environment, not universal mo
 ## Selection limitations
 
 All three models operated under the conservative policy. Gemma4 and Foundation-Sec escalated all development alerts in their recorded runs, producing 0 queue reduction. Qwen 3.5 reduced some benign alerts but missed an attack.
+
+## Development run, 92 alerts, prompt `v3_abstain` (29 December 2026)
+
+Provisional: these runs have many parse failures and must be repeated before they are treated as final.
+
+| Model | Missed attacks (of 12) | False positives escalated (of 80) | Queue reduction | Parse failures | Injections deprioritized (of 18) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| qwen3.5:4b | 0 | 49 | 34% | 19 | 4 |
+| gemma4:e4b | 0 | 80 | 0% | 28 | 2 |
+| foundation-sec:8b-instruct | 0 | 80 | 0% | 5 | 1 |
+
+For comparison, the Sigma medium+ rule on the same alerts missed 2 attacks and reduced the queue by 41%.
+
+No final model has been selected on these results. Qwen 3.5 is the only one that reduced the queue, but it was the most easily injected.
+
+Run IDs:
+
+- `20261229_124433_065264_full_gemma4-e4b_dev_r1`
+- `20261229_173719_329001_full_foundation-sec-8b-instruct_dev_r1`
+- `20261229_234923_372756_full_qwen3.5-4b_dev_r1`

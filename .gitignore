@@ -15,11 +15,11 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
-evidence/
 .mypy_cache/
 .coverage
 htmlcov/
 .ipynb_checkpoints/
+data_backup/
 
 build/
 dist/
@@ -39,6 +39,8 @@ evidence/
 
 eval/results/runs/*/raw_responses.jsonl
 eval/model_bench/raw_responses/
+evidence/failures/
+evidence/results/
 
 .vscode/
 .idea/

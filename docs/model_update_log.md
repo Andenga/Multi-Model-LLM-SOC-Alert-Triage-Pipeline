@@ -22,3 +22,9 @@ The inventory and drift tools are:
 
 - [`scripts/inventory_models.py`](../scripts/inventory_models.py)
 - [`scripts/drift_check.py`](../scripts/drift_check.py)
+
+## 30 December 2026
+
+The installed runtime is Ollama 0.40.26, newer than the 0.40.22 and 0.40.23 used for earlier benchmarks. The current settings are `format: schema` and `num_predict: 600`.
+
+The runtime and settings used by the 29 December runs are recorded in each run's `config.json`. Check them before comparing those runs with later ones.

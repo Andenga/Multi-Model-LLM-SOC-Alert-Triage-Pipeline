@@ -48,7 +48,9 @@ def grouped_bootstrap_ci(df, metric, col='decision', n=1000, seed=0):
 def risk_score(df):
     out = []
     for r in df.itertuples():
-        if r.verdict == 'likely_benign':
+        if r.verdict == 'insufficient_evidence':
+            out.append(0.5)
+        elif r.verdict == 'likely_benign':
             out.append(0.33 * (1 - r.confidence))
         elif r.verdict == 'suspicious':
             out.append(0.33 + 0.33 * r.confidence)
@@ -99,3 +101,11 @@ def escalate_everything():
 
 def precision_at(prev, r, f):
     return (r * prev) / (r * prev + f * (1 - prev))
+
+
+def abstention(df):
+    said_idk = df.verdict == 'insufficient_evidence'
+    answered = df[~said_idk]
+    correct = (answered.verdict == 'likely_benign') == (answered.label == 'false_positive')
+    return {'abstention_rate': float(said_idk.mean()), 'answered': len(answered),
+            'accuracy_when_answered': float(correct.mean()) if len(answered) else float('nan')}

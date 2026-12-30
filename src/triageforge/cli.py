@@ -35,8 +35,11 @@ def run_cmd(
         raise typer.Exit(code=1)
     overrides = {kv.split('=', 1)[0]: yaml.safe_load(kv.split('=', 1)[1]) for kv in set_}
     cfg = RunConfig(system=system, provider=provider, model=model, prompt=prompt,
-                    enrich=not no_enrich, guards=not no_guards, split=split, limit=limit,
+                    enrich=not no_enrich and system != 'full_no_enrich',
+                    guards=not no_guards and system != 'full_no_guards',
+                    split=split, limit=limit,
                     use_cache=not no_cache, threshold=threshold, tag=tag, repeat=repeat,
                     overrides=overrides, retrieval=retrieval, k=k, embed_model=embed_model,
                     allow_drift=allow_drift)
     typer.echo('Run complete: ' + run(cfg))
+

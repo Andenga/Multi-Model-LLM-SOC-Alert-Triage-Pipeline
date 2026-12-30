@@ -41,3 +41,28 @@
 - **Decision:** Refuse to merge runs with changed model digests unless drift is explicitly allowed.
 - **Reason:** Preserve comparability across model versions.
 - **Evidence:** [`src/triageforge/manifest.py`](../src/triageforge/manifest.py) and [`eval/model_bench/locked_models.json`](../eval/model_bench/locked_models.json).
+
+## Abstain verdict
+
+- **Decision:** Allow `insufficient_evidence`, require `missing_information` in the prompt, and always escalate it.
+- **Reason:** A model should be able to say it does not know instead of guessing.
+- **Evidence:** `prompts/v3_abstain.txt`, `src/triageforge/policy.py` and `tests/test_abstain.py`.
+- **Caveat:** Parse failures also produce this verdict, so count them separately.
+
+## Stricter validation
+
+- **Decision:** Require quoted evidence for benign or malicious verdicts, and escalate alerts containing instruction-like text.
+- **Reason:** Empty evidence previously passed validation, and injected text could lower an alert's priority.
+- **Evidence:** `src/triageforge/guard.py`.
+
+## Neighboring-event context
+
+- **Decision:** Attach nearby events to existing alerts without renumbering them (60-second window, up to 5 events).
+- **Reason:** All 311 alerts previously had no context events.
+- **Evidence:** `scripts/add_context.py`.
+
+## Schema-constrained output
+
+- **Decision:** Set `format: schema` in `config/inference.yaml`.
+- **Reason:** Many replies were rejected by verdict parsing.
+- **Evidence:** `config/inference.yaml`. Its effect on parse failures still has to be measured.
