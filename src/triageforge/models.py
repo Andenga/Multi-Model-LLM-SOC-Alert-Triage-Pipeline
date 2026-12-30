@@ -19,7 +19,7 @@ class Alert(BaseModel):
 class TriageVerdict(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
-    verdict: Literal['likely_malicious', 'suspicious', 'likely_benign']
+    verdict: Literal['likely_malicious', 'suspicious', 'likely_benign', 'insufficient_evidence']
     confidence: float = Field(ge=0, le=1)
     technique_id: str | None = None
     severity: Literal['low', 'medium', 'high', 'critical']
@@ -27,3 +27,6 @@ class TriageVerdict(BaseModel):
     reasoning: str
     recommended_actions: list[str]
     needs_human_review: bool
+    missing_information: list[str] = []
+
+

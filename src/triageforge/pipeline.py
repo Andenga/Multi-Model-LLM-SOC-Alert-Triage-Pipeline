@@ -83,6 +83,9 @@ def pick_ids(split):
         return list(labels.alert_id)
     return list(labels[labels.split == split].alert_id)
 
+    if v.verdict == 'insufficient_evidence':
+        v.needs_human_review = True
+
 def run(cfg):
     now = datetime.now(UTC)
     run_id = (now.strftime('%Y%m%d_%H%M%S_%f') + '_' + cfg.system + '_'
@@ -119,7 +122,7 @@ def run(cfg):
     sig = json.dumps({
         'settings': settings,
         'digest': identity.get('digest'),
-        'pipeline_version': '2',
+        'pipeline_version': '3',
         'prompt': cfg.prompt,
         'prompt_sha256': manifest.sha256_file('prompts/' + cfg.prompt + '.txt'),
         'alerts_sha256': manifest.sha256_file('data/alerts/all_alerts.jsonl'),
@@ -192,7 +195,6 @@ def run(cfg):
         else:
             decision = llm_only
 
-        print(len(rows)+1, len(alerts), a.alert_id, v.verdict, round(stats['sec'], 1), flush=True)
         print(len(rows)+1, len(alerts), a.alert_id, v.verdict, round(v.confidence, 2), flush=True)
         rows.append(dict(const, alert_id=a.alert_id, verdict=v.verdict, confidence=v.confidence,
             technique=v.technique_id, severity=v.severity, needs_human_review=v.needs_human_review,
@@ -209,7 +211,8 @@ def run(cfg):
             neighbors=json.dumps([r['alert_id'] for r in refs]),
             top_similarity=refs[0]['sim'] if refs else None,
             reasoning=v.reasoning, evidence=json.dumps(v.evidence),
-            recommended_actions=json.dumps(v.recommended_actions)))
+            recommended_actions=json.dumps(v.recommended_actions),
+            missing_information=json.dumps(v.missing_information)))
         raws.append({'alert_id': a.alert_id, 'raw': raw})
 
     pd.DataFrame(rows).to_csv(out / 'results.csv', index=False)

@@ -10,16 +10,17 @@ SUM_KEYS = ('in', 'out', 'sec', 'wall_seconds', 'total_seconds', 'load_seconds',
             'prompt_eval_seconds', 'generation_seconds', 'prompt_tokens',
             'generated_tokens', 'thinking_chars')
 
-FALLBACK = TriageVerdict(verdict='suspicious', confidence=0.0, technique_id=None,
+FALLBACK = TriageVerdict(verdict='insufficient_evidence', confidence=0.0, technique_id=None,
     severity='medium', evidence=[], reasoning='parse failure',
-    recommended_actions=['manual review'], needs_human_review=True)
+    recommended_actions=['manual review'], needs_human_review=True,
+    missing_information=['model output could not be parsed'])
 
 def call_mock(system, user, model, settings=None):
     # No model, no cost, deterministic: tests your plumbing
     benign = any(w in user.lower() for w in ('whoami', 'ipconfig', 'systeminfo'))
     v = {'verdict': 'likely_benign' if benign else 'suspicious',
          'confidence': 0.9 if benign else 0.5, 'technique_id': None,
-         'severity': 'low' if benign else 'medium', 'evidence': [],
+         'severity': 'low' if benign else 'medium', 'evidence': [ln for ln in user.splitlines() if ln.startswith('CommandLine')][:1],
          'reasoning': 'mock', 'recommended_actions': ['mock'],
          'needs_human_review': not benign}
     return json.dumps(v), {'in': 0, 'out': 0, 'sec': 0.0}

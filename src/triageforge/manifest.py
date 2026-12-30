@@ -17,7 +17,8 @@ def ollama_version():
 
 def model_identity(name):
     tags = requests.get(BASE + '/api/tags', timeout=30).json().get('models', [])
-    item = next((m for m in tags if name in (m.get('name'), m.get('model'))), None)
+    wanted = {name, name + ':latest'}
+    item = next((m for m in tags if wanted & {m.get('name'), m.get('model')}), None)   
     if item is None:
         raise RuntimeError('model not installed: ' + name + ' (run ollama pull first)')
     show = requests.post(BASE + '/api/show', json={'model': name}, timeout=30).json()
