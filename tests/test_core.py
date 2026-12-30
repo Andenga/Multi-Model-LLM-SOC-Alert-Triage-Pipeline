@@ -30,7 +30,7 @@ def test_validate_flags_invented_evidence():
     assert 'evidence_not_in_alert' in validate(verdict(evidence=['not here']), 'some text', set())
 
 def test_validate_tolerates_whitespace_changes():
-    assert validate(verdict(evidence=['a b']), 'a\n  b', set()) == []
+    assert validate(verdict(verdict='suspicious', evidence=['a b']), 'a\n  b', set()) == []
 
 def test_never_deprioritize_critical_or_high():
     v = verdict()
