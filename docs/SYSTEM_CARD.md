@@ -22,13 +22,16 @@ It is not a production SIEM integration and must not automatically close, delete
 - Host names, user paths, and supported identity fields are masked.
 - Model output forbids extra properties.
 - Evidence must occur verbatim in the scrubbed alert context.
+- Benign and malicious verdicts must quote evidence.
+- The model may answer `insufficient_evidence`, which always escalates.
+- Instruction-like text in alert data forces escalation.
 - High/critical rules and critical assets always escalate.
 - Validation failures and human-review flags always escalate.
 - Low/medium non-critical alerts may be deprioritized only with a benign verdict and confidence of at least 0.85.
 
 ## Evaluated environment
 
-Primary benchmark model: `gemma4:e4b`.
+Primary benchmark model so far: `gemma4:e4b`. The choice is under review (see `model_selection.md`).
 
 Development comparators:
 
@@ -59,5 +62,7 @@ The static Sigma medium+ baseline missed 3 of 20 attacks. This comparison does n
 - The lab used a single-reviewer labeling process.
 - The historical benchmark used a split whose source-file profiles overlap; the current split is source-isolated and must be re-benchmarked.
 - CPU latency is unsuitable for real-time operations.
-- Neighbor-event context is limited and needs more complete field-level sanitization.
+- Neighbor events are now attached, but their field-level sanitization is incomplete.
+- Prompt injection still lowered the priority of some test cases (see `threat_model.md`).
+- Many model replies fail to parse, which inflates the `insufficient_evidence` count.
 - Model updates and runtime updates require rerunning benchmarks.

@@ -26,3 +26,21 @@ One alert exceeded the timeout or format path and fell back to a suspicious, hum
 ## Tuning discipline
 
 Holdout labels, prompts, thresholds, and policy were not changed after inspecting the final test result. Sigma tuning proposals are hypotheses requiring independent future validation.
+
+## Development failures, prompt `v3_abstain` (29 December 2026)
+
+Provisional: these runs have many parse failures and must be repeated before they are treated as final.
+
+### Parse failures
+
+| Model | `insufficient_evidence` verdicts | Of which parse failures | Observed cause |
+| --- | ---: | ---: | --- |
+| qwen3.5:4b | 19 | 19 | Reply finished but was rejected |
+| gemma4:e4b | 29 | 28 | Reply finished but was rejected |
+| foundation-sec:8b-instruct | 5 | 5 | Reply truncated at the token limit |
+
+These counts must not be reported as model uncertainty.
+
+### Qwen false positives (49)
+
+29 were judged `likely_malicious`, 19 were `insufficient_evidence` (parse failures) and 1 was `likely_benign`. In the sample reviewed, causes included visible Atomic Red Team activity, log clearing, and PowerShell loading libraries from a path the context does not show.

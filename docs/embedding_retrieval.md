@@ -33,6 +33,10 @@ Evidence validation always uses the current alert context, never retrieved refer
 
 ## Operational findings
 
-Retrieval results also need to be rerun after source-file-isolated splitting.
+The index built before the source-file-isolated split contained 107 alerts that had since moved to the test split. It has been rebuilt from development alerts only, and `tests/test_abstain.py` now checks this. Retrieval results still need to be rerun.
 
 The recorded retrieval experiment increased latency while not providing a measurable precision improvement on the development benchmark. Retrieval remains optional and experimental.
+
+## Model name matching
+
+Ollama lists the embedding model as `nomic-embed-text:latest`. `model_identity` in `src/triageforge/manifest.py` now accepts that tag when no tag is given.

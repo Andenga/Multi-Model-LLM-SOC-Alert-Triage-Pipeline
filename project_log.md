@@ -26,10 +26,31 @@ TriageForge is implemented as a local-first research pipeline for SOC alert tria
 
 ## Current quality status
 
-- 21 tests pass.
+- 25 tests pass (30 December 2026).
 - Ruff passed.
 - `pip check` passed.
 - Development and holdout alert IDs, groups, and source files do not overlap.
 - CI validates the split on Python 3.11 and 3.12.
 - Cache JSON uses atomic writes and Pydantic validation.
 - Revised split model benchmarks still need to be rerun.
+
+## 29 December 2026
+
+- Added neighboring events to all 311 alerts.
+- Rebuilt the retrieval index from development alerts, after finding test alerts in the old one.
+- Fixed embedding model name matching in `manifest.py`.
+- Added the `insufficient_evidence` verdict, evidence requirement and injection pattern check.
+- Fixed an `UnboundLocalError` in `guard.py` caused by using `haystack` before assigning it.
+- Ran all three models on the 92 development alerts and the injection suite.
+- Found that almost all abstentions were parse failures.
+
+### Open
+
+- Fix parse failures and rerun.
+- Decide the labelling rule for test-harness activity.
+- Collect more true attacks before running the test split.
+
+## 30 December 2026
+
+- `python -m pytest`: 25 passed (Python 3.14.6).
+- Current settings: Ollama 0.40.26, `format: schema`, `num_predict: 600`.

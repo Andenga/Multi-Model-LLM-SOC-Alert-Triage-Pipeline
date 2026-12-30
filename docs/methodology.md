@@ -11,6 +11,8 @@ The current label table contains 272 alerts:
 
 The dataset is intentionally imbalanced and is a laboratory benchmark, not a representation of enterprise SOC prevalence.
 
+All 311 generated alerts now carry neighboring events. The 39 alerts marked `needs_review` or `ambiguous` are not in the 272-row label table.
+
 ## Label definitions
 
 - `true_positive`: alert evidence corresponds to the demonstrated attack or to activity inside the relevant atomic-run window.
@@ -33,6 +35,8 @@ The evaluator reports:
 - F1 and false-positive rate.
 - Missed attacks.
 - Queue reduction.
+- Abstention rate and accuracy when answered.
+- Parse failures, reported separately from abstentions.
 - Model-only and end-to-end decisions.
 - PR-AUC.
 - Bootstrap confidence intervals.
@@ -57,3 +61,7 @@ Recall estimates remain uncertain on this small dataset. Zero missed attacks doe
 not establish production safety.
 
 At enterprise prevalence below 1%, the positive predictive value will be much lower even if laboratory recall remains high.
+
+## Open labelling question
+
+Some alerts labelled `false_positive` show test-harness activity (Atomic Red Team) or log clearing. A written rule for these is still to be decided. It must be applied to both splits, based on the log content and not on model errors, and reported.
