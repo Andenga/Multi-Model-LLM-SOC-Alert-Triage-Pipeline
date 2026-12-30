@@ -39,8 +39,7 @@ evidence/
 
 eval/results/runs/*/raw_responses.jsonl
 eval/model_bench/raw_responses/
-evidence/failures/
-evidence/results/
+evidence 
 
 .vscode/
 .idea/
