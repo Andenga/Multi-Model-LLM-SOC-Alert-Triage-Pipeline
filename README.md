@@ -1,6 +1,8 @@
 # MULTI-MODEL LLM SOC ALERT TRIAGE PIPELINE
 
-TriageForge takes Windows security alerts raised by Sigma rules, adds context, asks a local model (through Ollama) for a structured verdict, checks that verdict, and recommends `escalate` or `deprioritize`. No alert data goes to an external LLM service, and it never deletes, closes or remediates anything.
+TriageForge takes Windows security alerts raised by Sigma rules, adds context, asks a local model (through Ollama) for a structured verdict, checks that verdict, and recommends `escalate` or `deprioritize`. 
+
+No alert data goes to an external LLM service, and it never deletes, closes or remediates anything.
 
 > **Status: research prototype, not for production use.** Development results are provisional.
 
@@ -53,6 +55,7 @@ A language model can read the command line, script and surrounding events and of
 4. Is CPU-only inference practical for a security operations center?
 
 ## Results so far
+![Results](/Diagrams/4_results.png)
 
 Development set of 92 alerts (12 attacks, 80 false alarms), prompt `v3_abstain`, 29 December 2026:
 
@@ -68,7 +71,7 @@ Development set of 92 alerts (12 attacks, 80 false alarms), prompt `v3_abstain`,
 - Many replies could not be parsed. They are escalated, but these runs need repeating.
 - With 12 attacks, "0 missed" is weak evidence of safety.
 
-On an earlier 120-alert test split, `gemma4:e4b` escalated all 20 attacks and all 100 false alarms. That split has since been replaced.
+On an earlier 120-alert test split, `gemma4:e4b` escalated all 20 attacks and all 100 false alarms. I reran the code after a few trerks and that split has since been replaced.
 
 ## How it works
 
@@ -81,7 +84,7 @@ The model does not get the final say. An alert is deprioritized only if **all** 
 - The reply passes validation, including quoted evidence found in the alert.
 - The model did not ask for human review.
 
-The model may also answer `insufficient_evidence` ("I don't know"), which always goes to a person.
+The model may also answer `insufficient_evidence` ("I don't know"), which always goes to a person - the human in the loop.
 
 ## Example verdict
 
