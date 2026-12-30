@@ -4,7 +4,7 @@ TriageForge takes Windows security alerts raised by Sigma rules, adds context, a
 
 > **Status: research prototype, not for production use.** Development results are provisional.
 
-| Queue Breakdown | Project Overview |
+| Project Overview | Queue Breakdown |
 | :---: | :---: |
 |![Full guide](/Diagrams/graphical_abstract.png)|  ![Of 92 development alerts, what each configuration sent to an analyst, removed or missed](/Diagrams/queue.png)  |
 
