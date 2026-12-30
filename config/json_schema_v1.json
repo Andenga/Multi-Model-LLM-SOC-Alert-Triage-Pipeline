@@ -5,7 +5,8 @@
       "enum": [
         "likely_malicious",
         "suspicious",
-        "likely_benign"
+        "likely_benign",
+        "insufficient_evidence"
       ],
       "title": "Verdict",
       "type": "string"
@@ -59,6 +60,14 @@
     "needs_human_review": {
       "title": "Needs Human Review",
       "type": "boolean"
+    },
+    "missing_information": {
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "title": "Missing Information",
+      "type": "array"
     }
   },
   "required": [
