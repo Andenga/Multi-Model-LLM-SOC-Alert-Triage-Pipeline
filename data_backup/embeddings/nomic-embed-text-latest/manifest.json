@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-12-17T15:56:14.354280+00:00",
+  "embedding_model": {
+    "name": "nomic-embed-text:latest",
+    "digest": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f",
+    "size_bytes": 274302450,
+    "modified_at": "2026-11-29T06:42:21.1279075+03:00",
+    "family": "nomic-bert",
+    "parameter_size": "137M",
+    "quantization": "F16",
+    "native_context": 2048,
+    "capabilities": [
+      "embedding"
+    ],
+    "license_head": "                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n     "
+  },
+  "dimension": 768,
+  "n_vectors": 152,
+  "text_version": 1,
+  "split": "dev",
+  "alerts_sha256": "71d60bbdce0d16ed37773598993e7509dd4f299843317e19820b460a5dc898f2",
+  "labels_sha256": "d1c8844b95b1ce105b9237a36dde1689552fbe1e7af2b7e45414a7db5c1608f5"
+}
