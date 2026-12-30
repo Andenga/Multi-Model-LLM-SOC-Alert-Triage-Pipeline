@@ -15,8 +15,6 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
-evidence/failures/
-evidence/results/
 .mypy_cache/
 .coverage
 htmlcov/
@@ -41,6 +39,8 @@ evidence/
 
 eval/results/runs/*/raw_responses.jsonl
 eval/model_bench/raw_responses/
+evidence/failures/
+evidence/results/
 
 .vscode/
 .idea/
