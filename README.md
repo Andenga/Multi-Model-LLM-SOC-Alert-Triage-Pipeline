@@ -6,7 +6,7 @@ TriageForge takes Windows security alerts raised by Sigma rules, adds context, a
 
 | Queue Breakdown | Project Overview |
 | :---: | :---: |
-|![Full guide](/evidence/Diagrams/graphical_abstract.png)|  ![Of 92 development alerts, what each configuration sent to an analyst, removed or missed](/evidence/Diagrams/queue.svg)  |
+|![Full guide](/Diagrams/graphical_abstract.png)|  ![Of 92 development alerts, what each configuration sent to an analyst, removed or missed](/Diagrams/queue.png)  |
 
 
 
@@ -72,7 +72,7 @@ On an earlier 120-alert test split, `gemma4:e4b` escalated all 20 attacks and al
 
 ## How it works
 
-![Path of an alert through context, model, checks and policy](/evidence/Diagrams/pipeline.svg)
+![Path of an alert through context, model, checks and policy](/Diagrams/pipeline.png)
 
 The model does not get the final say. An alert is deprioritized only if **all** of these hold:
 
