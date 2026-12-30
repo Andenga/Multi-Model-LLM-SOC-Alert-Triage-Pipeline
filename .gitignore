@@ -15,11 +15,13 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
-evidence/
+evidence/failures/
+evidence/results/
 .mypy_cache/
 .coverage
 htmlcov/
 .ipynb_checkpoints/
+data_backup/
 
 build/
 dist/
