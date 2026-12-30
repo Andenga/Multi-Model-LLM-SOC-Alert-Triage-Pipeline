@@ -1,5 +1,3 @@
-from platform import system
-
 import typer
 import yaml
 

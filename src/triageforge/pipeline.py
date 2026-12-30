@@ -83,8 +83,7 @@ def pick_ids(split):
         return list(labels.alert_id)
     return list(labels[labels.split == split].alert_id)
 
-    if v.verdict == 'insufficient_evidence':
-        v.needs_human_review = True
+    
 
 def run(cfg):
     now = datetime.now(UTC)
@@ -188,6 +187,9 @@ def run(cfg):
 
         problems = validate(v, ctx, valid_ids)       # ALWAYS computed; evidence must come from the alert, never from references
         llm_only = 'deprioritize' if v.verdict == 'likely_benign' else 'escalate'
+        llm_only = 'deprioritize' if v.verdict == 'likely_benign' else 'escalate'
+        if v.verdict == 'insufficient_evidence':
+            v.needs_human_review = True
         if cfg.guards:
             if problems:
                 v.needs_human_review = True
